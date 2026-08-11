@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Reemplazar [DOMINIO] por el dominio real una vez publicado el sitio
+Sitemap: https://[DOMINIO]/sitemap.xml

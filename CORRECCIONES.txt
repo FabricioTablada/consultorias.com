@@ -1,0 +1,6 @@
+PAQUETE CORREGIDO
+==================
+- Se normalizaron los nombres y rutas de los archivos.
+- Se integró logo-fix.css al FINAL de css/styles.css.
+- Se conservaron los HTML, JS, favicons y logotipos suministrados.
+- No se incluyó index.html porque no fue suministrado en esta carga; no se inventó ni sobrescribió una portada.

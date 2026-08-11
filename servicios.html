@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<script>
+  /* Aplica el tema guardado (o el del sistema) lo antes posible,
+     antes de que se pinte la página, para evitar el parpadeo claro→oscuro. */
+  (function () {
+    try {
+      var saved = localStorage.getItem('ce_theme');
+      var theme = saved === 'dark' || saved === 'light'
+        ? saved
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios | Consultorías Empresariales</title>
+<meta name="description" content="Conozca en detalle nuestros servicios: apertura y formalización de negocios, contabilidad y tributación, gestión empresarial, licitaciones, protección empresarial, gestión laboral, regularización administrativa y asesoría de crecimiento.">
+
+<link rel="canonical" href="https://consultoriaempresarialcr.netlify.app/servicios.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Consultorías Empresariales">
+<meta property="og:title" content="Servicios | Consultorías Empresariales">
+<meta property="og:description" content="Consultoría empresarial, gestión de trámites y acompañamiento administrativo con procesos claros.">
+<meta property="og:image" content="https://consultoriaempresarialcr.netlify.app/assets/img/og-image-fallback.png">
+<meta property="og:url" content="https://consultoriaempresarialcr.netlify.app/servicios.html">
+<meta property="og:locale" content="es_CR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Servicios | Consultorías Empresariales">
+<meta name="twitter:description" content="Consultoría empresarial, gestión de trámites y acompañamiento administrativo.">
+<meta name="twitter:image" content="https://consultoriaempresarialcr.netlify.app/assets/img/og-image-fallback.png">
+
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="image" href="assets/logo/logo-consultorias-empresariales.png">
+<link rel="preload" as="image" href="assets/logo/logo-consultorias-empresariales-dark.png">
+
+
+<style id="service-focus-ux">
+/* Vista enfocada por categoría */
+.service-focus-toolbar{
+  display:none;align-items:center;justify-content:space-between;gap:1rem;
+  margin:0 auto 1.35rem;padding:.75rem .85rem;border:1px solid var(--border-subtle);
+  border-radius:14px;background:var(--surface-card);box-shadow:var(--shadow-sm);
+}
+body.service-focus-active .service-focus-toolbar{display:flex}
+.service-back-btn{
+  display:inline-flex;align-items:center;gap:.55rem;min-height:42px;padding:.65rem .9rem;
+  border:1px solid var(--border-subtle);border-radius:999px;background:var(--surface-card);
+  color:var(--text-heading);font:inherit;font-weight:700;cursor:pointer;transition:.2s ease;
+}
+.service-back-btn:hover{transform:translateY(-1px);border-color:var(--gold-500);color:var(--gold-700)}
+.service-back-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--gold-500) 42%,transparent);outline-offset:3px}
+.service-back-btn svg{width:18px;height:18px;flex:none}
+.service-focus-label{margin:0;color:var(--text-muted);font-size:.9rem;text-align:right}
+body.service-focus-active .service-detail{display:none}
+body.service-focus-active .service-detail.is-focused-service{display:grid}
+
+/* Subservicios interactivos */
+.service-detail li.service-choice{
+  position:relative;cursor:pointer;border-radius:12px;padding:.7rem 2.55rem .7rem .75rem;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.service-detail li.service-choice:hover{
+  background:var(--surface-soft);transform:translateX(2px);
+}
+.service-detail li.service-choice:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--gold-500) 42%,transparent);outline-offset:2px;
+}
+.service-detail li.service-choice::after{
+  content:"›";position:absolute;right:.85rem;top:50%;transform:translateY(-52%);
+  color:var(--gold-600);font-size:1.45rem;font-weight:500;line-height:1;
+}
+.service-action-panel{
+  grid-column:1/-1;margin:.85rem 0 .2rem;padding:1rem 1.05rem;border:1px solid var(--border-subtle);
+  border-left:1px solid var(--border-subtle);border-radius:14px;background:var(--surface-soft);
+  box-shadow:var(--shadow-sm);
+}
+.service-action-panel[hidden]{display:none!important}
+.service-action-panel__top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.service-action-panel__eyebrow{margin:0 0 .2rem;color:var(--gold-700);font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.service-action-panel h4{margin:0;color:var(--text-heading);font-size:1.08rem}
+.service-action-panel__close{
+  width:34px;height:34px;display:grid;place-items:center;flex:none;border:1px solid var(--border-subtle);
+  border-radius:50%;background:var(--surface-card);color:var(--text-heading);font:inherit;font-size:1.15rem;
+  cursor:pointer;
+}
+.service-action-panel__close:hover{border-color:var(--gold-500);color:var(--gold-700)}
+.service-action-panel__actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.9rem}
+.service-action-panel__actions .btn{min-height:42px}
+html[data-theme="dark"] .service-back-btn:hover,
+html[data-theme="dark"] .service-action-panel__eyebrow{color:var(--gold-400)}
+
+.service-focus-bottom{display:none;margin:1.35rem 0 .25rem}
+body.service-focus-active .service-focus-bottom{display:flex;justify-content:center}
+.service-back-btn--bottom{min-width:min(100%,320px);justify-content:center;min-height:48px;box-shadow:var(--shadow-sm)}
+@media(max-width:640px){
+  .service-focus-bottom{margin:1.15rem 0 .15rem}
+  .service-back-btn--bottom{width:100%;min-width:0;min-height:52px}
+}
+
+@media(max-width:640px){
+  .service-focus-toolbar{align-items:stretch;flex-direction:column}
+  .service-focus-label{text-align:left}
+  .service-back-btn{justify-content:center;width:100%}
+  .service-action-panel__actions{flex-direction:column}
+  .service-action-panel__actions .btn{width:100%;justify-content:center}
+}
+</style>
+
+
+<style id="service-description-polish">
+.service-action-panel__content{min-width:0;max-width:780px}
+.service-action-panel__description{
+  margin:.55rem 0 0;color:var(--text-body);font-size:.96rem;line-height:1.65;
+  max-width:72ch;
+}
+.service-action-panel h4{font-size:1.18rem;line-height:1.3}
+.service-action-panel__actions{padding-top:.15rem}
+@media(max-width:640px){
+  .service-action-panel{padding:1rem}
+  .service-action-panel__top{gap:.65rem}
+  .service-action-panel__description{font-size:.93rem;line-height:1.58}
+}
+</style>
+
+
+<style id="smart-service-finder-styles">
+.service-finder{margin:0 0 1.55rem;padding:1.35rem;border:1px solid var(--border-subtle);border-radius:20px;background:var(--surface-card);box-shadow:var(--shadow-sm)}
+.service-finder__intro{max-width:720px}
+.service-finder__eyebrow{margin:0 0 .3rem;color:var(--gold-700);font-size:.72rem;font-weight:800;letter-spacing:.13em}
+.service-finder h2{margin:0;color:var(--text-heading);font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.2}
+.service-finder__intro>p:last-child{margin:.45rem 0 1rem;color:var(--text-muted);line-height:1.55}
+.service-finder__search{position:relative;display:flex;align-items:center}
+.service-finder__icon{position:absolute;left:1rem;width:21px;height:21px;color:var(--gold-700);pointer-events:none}
+.service-finder__search input{width:100%;min-height:56px;padding:.85rem 3.2rem .85rem 3rem;border:1.5px solid var(--border-subtle);border-radius:14px;background:var(--surface-soft);color:var(--text-heading);font:inherit;font-size:1rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.service-finder__search input::placeholder{color:var(--text-muted)}
+.service-finder__search input:focus{outline:none;border-color:var(--gold-500);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold-500) 18%,transparent);background:var(--surface-card)}
+.service-finder__clear{position:absolute;right:.65rem;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--text-muted);font-size:1.35rem;cursor:pointer}
+.service-finder__clear:hover{background:var(--surface-card);color:var(--text-heading)}
+.service-finder__meta{min-height:1.35rem;margin:.55rem .15rem 0;color:var(--text-muted);font-size:.84rem}
+.service-finder__results{display:grid;gap:.6rem;margin-top:.55rem}.service-finder[data-search-ready="true"] .service-finder__search{box-shadow:0 8px 24px rgba(8,21,33,.06)}
+.service-search-result{display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:center;width:100%;padding:.85rem 1rem;border:1px solid var(--border-subtle);border-radius:13px;background:var(--surface-soft);color:inherit;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.service-search-result:hover{transform:translateY(-1px);border-color:var(--gold-500);box-shadow:var(--shadow-sm)}
+.service-search-result:focus-visible{outline:3px solid color-mix(in srgb,var(--gold-500) 40%,transparent);outline-offset:2px}
+.service-search-result__name{display:block;color:var(--text-heading);font-weight:750;line-height:1.3}
+.service-search-result__category{display:block;margin-top:.2rem;color:var(--text-muted);font-size:.83rem}
+.service-search-result__arrow{color:var(--gold-600);font-size:1.35rem}
+.service-search-empty{padding:1rem;border:1px dashed var(--border-subtle);border-radius:13px;color:var(--text-muted);text-align:center}
+html[data-theme="dark"] .service-finder__eyebrow,html[data-theme="dark"] .service-finder__icon{color:var(--gold-400)}
+body.service-focus-active .service-finder{display:block}
+@media(max-width:640px){.service-finder{padding:1rem;border-radius:17px}.service-finder__intro>p:last-child{font-size:.92rem}.service-finder__search input{min-height:54px;font-size:16px}.service-search-result{padding:.82rem}}
+</style>
+
+
+<style id="mobile-services-modal-and-back">
+/* Solo teléfono: botón volver siempre visible */
+.mobile-services-back-wrap{display:none}
+@media (max-width:767px){
+  .mobile-services-back-wrap{
+    display:block;
+    position:relative;
+    z-index:20;
+    width:min(100% - 40px,var(--container-max,1200px));
+    margin:24px auto 8px;
+    pointer-events:none;
+  }
+  .mobile-services-back{
+    pointer-events:auto;
+    display:inline-flex;
+    align-items:center;
+    gap:.45rem;
+    min-height:44px;
+    padding:.62rem .9rem;
+    border:1px solid var(--border-subtle);
+    border-radius:999px;
+    background:var(--surface-card);
+    color:var(--text-heading);
+    box-shadow:var(--shadow-sm);
+    font:inherit;
+    font-weight:750;
+    cursor:pointer;
+  }
+  .mobile-services-back svg{width:18px;height:18px;flex:none}
+
+  /* Fondo modal */
+  body.service-mobile-modal-open{overflow:hidden!important;touch-action:none}
+  body.service-mobile-modal-open::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:9990;
+    background:rgba(5,16,28,.68);
+    -webkit-backdrop-filter:blur(3px);
+    backdrop-filter:blur(3px);
+  }
+
+  /* El mismo cuadro existente se convierte en modal centrado */
+  .service-action-panel:not([hidden]){
+    position:fixed!important;
+    left:50%!important;
+    top:50%!important;
+    transform:translate(-50%,-50%)!important;
+    z-index:9995!important;
+    width:min(calc(100vw - 28px),520px)!important;
+    max-width:520px!important;
+    max-height:min(78dvh,680px)!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    margin:0!important;
+    padding:1.05rem!important;
+    border:1px solid var(--border-subtle)!important;
+    border-left:1px solid var(--border-subtle)!important;
+    border-radius:18px!important;
+    background:var(--surface-card)!important;
+    box-shadow:0 24px 70px rgba(5,16,28,.38)!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .service-action-panel__top{gap:.75rem!important}
+  .service-action-panel__close{
+    position:sticky;
+    top:0;
+    z-index:2;
+    width:38px!important;
+    height:38px!important;
+    min-width:38px!important;
+    background:var(--surface-card)!important;
+  }
+  .service-action-panel__actions{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:.65rem!important;
+  }
+  .service-action-panel__actions .btn{
+    width:100%!important;
+    justify-content:center!important;
+  }
+}
+</style>
+
+<style id="desktop-services-modal-final">
+/* Escritorio y tablet: la ficha se abre como modal centrado, sin saltar al final de la categoría */
+@media (min-width:768px){
+  body.service-mobile-modal-open{overflow:hidden!important}
+  body.service-mobile-modal-open::before{
+    content:"";position:fixed;inset:0;z-index:9990;
+    background:rgba(5,16,28,.58);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .service-action-panel:not([hidden]){
+    position:fixed!important;left:50%!important;top:50%!important;
+    transform:translate(-50%,-50%)!important;z-index:9995!important;
+    width:min(calc(100vw - 48px),760px)!important;max-width:760px!important;
+    max-height:min(82vh,720px)!important;overflow-y:auto!important;
+    margin:0!important;padding:1.35rem 1.45rem!important;
+    border:1px solid var(--border-subtle)!important;border-radius:18px!important;
+    background:var(--surface-card)!important;
+    box-shadow:0 28px 80px rgba(5,16,28,.34)!important;
+  }
+  .service-action-panel__actions{display:flex!important;gap:.75rem!important;flex-wrap:wrap!important}
+  .service-action-panel__actions .btn{min-width:220px;justify-content:center}
+}
+</style>
+<style id="services-mobile-no-gold-title-lines">
+@media (max-width:767px){
+  .eyebrow::before,.eyebrow::after,
+  p.eyebrow::before,p.eyebrow::after{
+    content:none!important;
+    display:none!important;
+    width:0!important;
+    height:0!important;
+    margin:0!important;
+    background:none!important;
+    border:0!important;
+  }
+  .eyebrow{gap:0!important}
+}
+</style>
+
+
+<style id="mobile-modal-static-fix-v3">
+@media (max-width:767px){
+  body.service-mobile-modal-open{
+    overflow:hidden!important;
+    position:static!important;
+    top:auto!important;
+    left:auto!important;
+    right:auto!important;
+    width:auto!important;
+  }
+
+  .service-action-panel,
+  .service-action-panel:not([hidden]){
+    transition:none!important;
+    animation:none!important;
+    scroll-behavior:auto!important;
+    border-left:1px solid var(--border-subtle)!important;
+  }
+
+  .mobile-services-back{
+    text-decoration:none!important;
+  }
+}
+</style>
+
+
+<style id="mobile-top-back-visible-final">
+@media screen and (max-width: 767px){
+  main#main > .mobile-services-back-wrap{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    position:relative!important;
+    z-index:50!important;
+    width:100%!important;
+    margin:0!important;
+    padding:18px 20px 10px!important;
+    pointer-events:auto!important;
+    background:var(--navy-950,#071b2d)!important;
+  }
+
+  main#main > .mobile-services-back-wrap > .mobile-services-back{
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:8px!important;
+    min-height:44px!important;
+    padding:10px 16px!important;
+    border:1px solid rgba(255,255,255,.28)!important;
+    border-radius:999px!important;
+    background:#ffffff!important;
+    color:#071b2d!important;
+    box-shadow:0 8px 22px rgba(0,0,0,.16)!important;
+    text-decoration:none!important;
+    font-weight:800!important;
+    pointer-events:auto!important;
+  }
+
+  main#main > .mobile-services-back-wrap > .mobile-services-back svg{
+    display:block!important;
+    width:18px!important;
+    height:18px!important;
+    min-width:18px!important;
+    color:#071b2d!important;
+  }
+}
+</style>
+
+<style id="mobile-services-back-inside-hero-fix">
+@media (max-width:767px){
+  .page-hero .mobile-services-back-wrap{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    margin:0 0 28px 0!important;
+    padding:0!important;
+    z-index:2!important;
+    pointer-events:auto!important;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-i18n="skip.main">Saltar al contenido principal</a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="Consultorías Empresariales — ir al inicio" data-i18n-aria="brand.aria">
+      <img src="assets/logo/logo-consultorias-empresariales.png" data-theme-logo alt="Consultorías Empresariales" width="223" height="46">
+    </a>
+    <nav class="main-nav" id="site-nav" aria-label="Navegación principal" data-i18n-aria="nav.aria">
+      <a href="index.html" data-i18n="nav.inicio">Inicio</a>
+      <a href="servicios.html" data-i18n="nav.servicios">Servicios</a>
+      <a href="nosotros.html" data-i18n="nav.nosotros">Nosotros</a>
+      <a href="index.html#proceso" data-i18n="nav.proceso">Cómo funciona</a>
+      <a href="index.html#faq" data-i18n="nav.faq">Preguntas frecuentes</a>
+      <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+      <a class="btn btn-primary nav-cta" href="#" data-whatsapp-link>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.75c-4.83 0-8.75 3.36-8.75 7.5 0 2.24 1.14 4.25 2.96 5.63-.1.98-.42 2.15-1.13 3.12a.35.35 0 0 0 .38.55c1.46-.38 2.7-1.02 3.5-1.5.96.3 2 .45 3.04.45 4.83 0 8.75-3.36 8.75-7.5s-3.92-7.5-8.75-7.5Z"/><path d="M8.5 10.5c.15 1.3.85 2.5 1.85 3.4s2.2 1.5 3.55 1.65"/></svg>
+        <span data-i18n="nav.whatsapp">WhatsApp</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Seleccionar idioma" data-i18n-aria="lang.aria">
+        <button class="lang-switch-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button class="lang-switch-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Activar modo oscuro">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.1A8.5 8.5 0 1 1 9.9 4a6.8 6.8 0 0 0 10.1 10.1Z"/></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M4.4 4.4l1.55 1.55M18.05 18.05l1.55 1.55M3 12h2.2M18.8 12H21M4.4 19.6l1.55-1.55M18.05 5.95l1.55-1.55"/></svg>
+    </button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación" data-i18n-aria="nav.toggle">
+      <span class="bars"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+    <div class="page-hero-video-bg" aria-hidden="true">
+      <video class="video-light" autoplay loop muted playsinline webkit-playsinline disablepictureinpicture poster="assets/img/og-image-fallback.png">
+        <source src="assets/video/hero-light-loop.mp4" type="video/mp4">
+        <source src="https://res.cloudinary.com/j8mxxqxu/video/upload/v1786245033/kling_20260809_VIDEO_This_visua_2840_0_cxglk4.mp4" type="video/mp4">
+      </video>
+      <video class="video-dark" autoplay loop muted playsinline webkit-playsinline disablepictureinpicture poster="assets/img/og-image-fallback.png">
+        <source src="https://res.cloudinary.com/j8mxxqxu/video/upload/v1786250873/kling_20260809_Image_to_Video_Animar_sua_3254_0_rdo2xb.mp4" type="video/mp4">
+        <source src="https://res.cloudinary.com/j8mxxqxu/video/upload/v1786250873/kling_20260809_Image_to_Video_Animar_sua_3254_0_rdo2xb.webm" type="video/webm">
+      </video>
+      <div class="page-hero-video-overlay"></div>
+    </div>
+    <svg class="gold-arc" viewBox="0 0 400 400" aria-hidden="true" focusable="false" style="top:-30%; right:-10%; width:60%; opacity:.35;">
+      <circle cx="200" cy="200" r="180" fill="none" stroke="var(--gold-500)" stroke-width="1.4" stroke-dasharray="330 860" stroke-linecap="round" transform="rotate(-20 200 200)"/>
+    </svg>
+    <div class="container">
+      <div class="mobile-services-back-wrap">
+    <a class="mobile-services-back" href="./index.html" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+      <span>Volver</span>
+    </a>
+  </div>
+
+      <p class="breadcrumb"><a href="index.html" data-i18n="nav.inicio">Inicio</a> › Servicios</p>
+      <p class="eyebrow" data-i18n="services.eyebrow">Qué hacemos</p>
+      <h1 data-i18n="services.page.h1">Servicios de consultoría empresarial y gestión de trámites</h1>
+      <p data-i18n="services.page.intro">Un panorama detallado de las áreas en las que podemos acompañarle, agrupado en ocho categorías principales para que ubique su necesidad con facilidad.</p>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="detalle-servicios-heading">
+    <h2 id="detalle-servicios-heading" class="visually-hidden" data-i18n="services.detail.heading">Detalle de servicios</h2>
+    <div class="container" style="max-width:920px;">
+
+      
+      
+      <section class="service-finder" data-service-finder aria-labelledby="service-finder-title">
+        <div class="service-finder__intro">
+          <p class="service-finder__eyebrow" data-finder-eyebrow>BUSCADOR INTELIGENTE</p>
+          <h2 id="service-finder-title" data-finder-title>¿Qué servicio necesita?</h2>
+          <p data-finder-intro>Escriba el nombre de un trámite, una necesidad o una palabra relacionada; el buscador reconoce términos parecidos y errores de escritura comunes.</p>
+        </div>
+        <div class="service-finder__search">
+          <svg class="service-finder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input type="search" data-service-search autocomplete="off" spellcheck="true"
+                 placeholder="Ej.: Hacienda, patente, impuestos, empleados…"
+                 aria-label="Buscar servicios y trámites"
+                 aria-controls="service-search-results">
+          <button type="button" class="service-finder__clear" data-service-search-clear aria-label="Limpiar búsqueda" hidden>×</button>
+        </div>
+        <div class="service-finder__meta" aria-live="polite" data-service-search-status></div>
+        <div id="service-search-results" class="service-finder__results" data-service-search-results hidden></div>
+      </section>
+
+      <div class="service-detail" id="apertura-formalizacion-negocios">
+        <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.2A1.7 1.7 0 0 1 5.2 5.5h3.9l1.8 2.1h8.4a1.7 1.7 0 0 1 1.7 1.7v8a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7Z"/><path d="M9.3 14.2l1.8 1.8 3.6-3.9"/></svg></span>
+        <div>
+          <h3 data-i18n="svc1.title">Apertura y formalización de negocios</h3>
+          <p data-i18n="svc1.desc">Le guiamos paso a paso en la inscripción y formalización de su negocio ante las entidades correspondientes, para que sepa qué trámite sigue en cada momento.</p>
+          <ul>
+            <li data-i18n="svc1.item1">Inscripción en Hacienda</li>
+            <li data-i18n="svc1.item2">Patente Municipal</li>
+            <li data-i18n="svc1.item3">Permiso de Funcionamiento del Ministerio de Salud</li>
+            <li data-i18n="svc1.item4">Inscripción ante la CCSS</li>
+            <li data-i18n="svc1.item5">Inscripción como Trabajador Independiente</li>
+            <li data-i18n="svc1.item6">Póliza de Riesgos del Trabajo (INS)</li>
+            <li data-i18n="svc1.item7">Trámite FODESAF</li>
+            <li data-i18n="svc1.item8">Registro PYME</li>
+            <li data-i18n="svc1.item9">Trámites de Patentes Comerciales</li>
+            <li data-i18n="svc1.item10">Presentación Anual relacionada con Patentes Comerciales</li>
+            <li data-i18n="svc1.item11">Acompañamiento en obligaciones relacionadas con Patentes Comerciales</li>
+          </ul>
+          <p data-i18n="svc1.note">El incumplimiento o la presentación tardía de obligaciones relacionadas con patentes comerciales puede generar multas, recargos u otras consecuencias administrativas, según la normativa y la municipalidad aplicable. Le ayudamos a revisar su situación para mantener estas obligaciones al día.</p>
+        </div>
+      </div>
+
+      <div class="service-detail" id="servicios-contables-tributarios">
+        <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="8" width="17" height="11" rx="1.6"/><path d="M8.5 8V6.3A1.8 1.8 0 0 1 10.3 4.5h3.4a1.8 1.8 0 0 1 1.8 1.8V8"/><path d="M3.5 12.8c2.6 1.2 5.6 1.9 8.5 1.9s5.9-.7 8.5-1.9"/></svg></span>
+        <div>
+          <h3 data-i18n="svc2.title">Servicios contables y tributarios</h3>
+          <p data-i18n="svc2.desc">Le apoyamos en el orden de su información contable y en el cumplimiento de sus obligaciones tributarias ante las entidades correspondientes.</p>
+          <ul>
+            <li data-i18n="svc2.item1">Presentación de Declaraciones Tributarias</li>
+            <li data-i18n="svc2.item2">Estados Financieros</li>
+            <li data-i18n="svc2.item3">Certificaciones de Ingresos (CPA)</li>
+            <li data-i18n="svc2.item4">Inscripción y Desinscripción de Actividades Económicas</li>
+            <li data-i18n="svc2.item5">Actualización de Obligaciones Tributarias</li>
+            <li data-i18n="svc2.item6">Asesoría Tributaria</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" id="gestion-empresarial">
+        <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2l-1.7 4.7-4.7 1.7 1.7-4.7 4.7-1.7Z"/></svg></span>
+        <div>
+          <h3 data-i18n="svc3.title">Gestión empresarial</h3>
+          <p data-i18n="svc3.desc">Le acompañamos en la constitución de su empresa y en los trámites administrativos que requiere su operación diaria.</p>
+          <ul>
+            <li data-i18n="svc3.item1">Constitución de Sociedades</li>
+            <li data-i18n="svc3.item2">Personería Jurídica y Certificaciones</li>
+            <li data-i18n="svc3.item3">Apertura de Cuentas Empresariales</li>
+            <li data-i18n="svc3.item4">Firma Digital y Acompañamiento en su Uso</li>
+            <li data-i18n="svc3.item5">Facturación Electrónica</li>
+            <li data-i18n="svc3.item6">Actualización de Datos Empresariales</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" id="licitaciones-contratacion-publica">
+        <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19V9.5L12 4l8 5.5V19"/><path d="M9 19v-6h6v6"/></svg></span>
+        <div>
+          <h3 data-i18n="svc4.title">Licitaciones y contratación pública</h3>
+          <p data-i18n="svc4.desc">Le orientamos para inscribirse y participar en procesos de contratación con instituciones públicas, cumpliendo los requisitos que cada proceso exige.</p>
+          <ul>
+            <li data-i18n="svc4.item1">Inscripción en SICOP</li>
+            <li data-i18n="svc4.item2">Actualización de Proveedores en SICOP</li>
+            <li data-i18n="svc4.item3">Acompañamiento para Participar en Licitaciones</li>
+            <li data-i18n="svc4.item4">Revisión de Requisitos y Documentación</li>
+            <li data-i18n="svc4.item5">Asesoría en Contratación Pública</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" id="proteccion-empresarial">
+        <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l7 3.2v4.3c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6.7Z"/></svg></span>
+        <div>
+          <h3 data-i18n="svc5.title">Protección empresarial</h3>
+          <p data-i18n="svc5.desc">Le asesoramos en el registro de su marca y otros activos empresariales, para proteger la identidad de su negocio.</p>
+          <ul>
+            <li data-i18n="svc5.item1">Registro de Marca</li>
+            <li data-i18n="svc5.item2">Registro de Nombre Comercial</li>
+            <li data-i18n="svc5.item3">Renovación de Marca</li>
+            <li data-i18n="svc5.item4">Asesoría para Protección de Activos Empresariales</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" id="gestion-laboral">
+        <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c0-3.5 3-5.8 7-5.8s7 2.3 7 5.8"/></svg></span>
+        <div>
+          <h3 data-i18n="svc6.title">Gestión laboral</h3>
+          <p data-i18n="svc6.desc">Le acompañamos en sus obligaciones como patrono y en los trámites relacionados con la gestión de su personal ante la CCSS.</p>
+          <ul>
+            <li data-i18n="svc6.item1">Inscripción Patronal ante la CCSS</li>
+            <li data-i18n="svc6.item2">Planillas y Reportes Laborales</li>
+            <li data-i18n="svc6.item3">Inclusión y Exclusión de Colaboradores</li>
+            <li data-i18n="svc6.item4">Asesoría en Obligaciones Patronales</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" id="regularizacion-cobro-administrativo">
+        <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <div>
+          <h3 data-i18n="svc7.title">Regularización y cobro administrativo</h3>
+          <p data-i18n="svc7.desc">Le ayudamos a revisar su situación ante Hacienda y la CCSS, y a valorar las alternativas disponibles según su caso. No garantizamos la eliminación de deudas ni resultados específicos; cada situación se analiza de forma individual.</p>
+          <ul>
+            <li data-i18n="svc7.item1">Prescripción de Deudas</li>
+            <li data-i18n="svc7.item2">Arreglos de Pago</li>
+            <li data-i18n="svc7.item3">Regularización ante Hacienda y CCSS</li>
+            <li data-i18n="svc7.item4">Estudios de Situación Empresarial</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" id="asesoria-crecimiento-empresarial">
+        <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5h9M17 6.5h3M4 12h5M13 12h7M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="17.5" r="2"/></svg></span>
+        <div>
+          <h3 data-i18n="svc8.title">Asesoría y crecimiento empresarial</h3>
+          <p data-i18n="svc8.desc">Le ayudamos a identificar prioridades y ordenar la administración de su empresa, para definir con claridad sus próximos pasos.</p>
+          <ul>
+            <li data-i18n="svc8.item1">Diagnóstico Empresarial</li>
+            <li data-i18n="svc8.item2">Planificación Administrativa</li>
+            <li data-i18n="svc8.item3">Asesoría para Emprendedores</li>
+            <li data-i18n="svc8.item4">Acompañamiento en Procesos de Crecimiento</li>
+            <li data-i18n="svc8.item5">Orientación para Acceso a Financiamiento</li>
+          </ul>
+        </div>
+      </div>
+
+
+
+    </div>
+  </section>
+
+  <section class="section section--navy cta-banner" aria-labelledby="cta-servicios-heading">
+    <svg class="gold-arc" viewBox="0 0 400 400" aria-hidden="true" focusable="false" style="top:50%; left:50%; width:130%; transform:translate(-50%,-50%); opacity:0.16;">
+      <circle cx="200" cy="200" r="185" fill="none" stroke="var(--gold-500)" stroke-width="1.2" stroke-dasharray="700 460" stroke-linecap="round"/>
+    </svg>
+    <div class="container">
+      <p class="eyebrow" data-i18n="services.cta.eyebrow">¿Cuál se ajusta a su caso?</p>
+      <h2 id="cta-servicios-heading" data-i18n="services.cta.heading">Conversemos sobre lo que su empresa necesita</h2>
+      <p data-i18n="services.cta.intro">Si no está seguro de cuál categoría aplica a su situación, cuéntenos su caso y le indicamos cómo podemos ayudarle, sin compromiso.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="#" data-whatsapp-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.75c-4.83 0-8.75 3.36-8.75 7.5 0 2.24 1.14 4.25 2.96 5.63-.1.98-.42 2.15-1.13 3.12a.35.35 0 0 0 .38.55c1.46-.38 2.7-1.02 3.5-1.5.96.3 2 .45 3.04.45 4.83 0 8.75-3.36 8.75-7.5s-3.92-7.5-8.75-7.5Z"/><path d="M8.5 10.5c.15 1.3.85 2.5 1.85 3.4s2.2 1.5 3.55 1.65"/></svg>
+          <span data-i18n="cta.whatsapp">Consultar por WhatsApp</span>
+        </a>
+        <a class="btn btn-secondary btn-lg" href="contacto.html" data-i18n="cta.sendinquiry">Enviar consulta</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-plate"><img src="assets/logo/logo-consultorias-empresariales.png" data-theme-logo alt="Consultorías Empresariales" width="223" height="46"></span>
+        <p data-i18n="footer.brand.desc">Consultoría empresarial y gestión de trámites, con acompañamiento claro y cercano en cada etapa.</p>
+        <div class="footer-social">
+          <a href="#" data-instagram-link aria-label="Instagram" data-i18n-aria="social.instagram.aria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.4" cy="7.6" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" data-facebook-link aria-label="Facebook" data-i18n-aria="social.facebook.aria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M13.8 8.4h1.6V5.8h-2c-1.9 0-3.1 1.2-3.1 3.2v1.6H8.7v2.6h1.6V19h2.7v-5.8h1.9l.3-2.6h-2.2V9.3c0-.6.2-.9.9-.9Z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" data-whatsapp-link aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.75c-4.83 0-8.75 3.36-8.75 7.5 0 2.24 1.14 4.25 2.96 5.63-.1.98-.42 2.15-1.13 3.12a.35.35 0 0 0 .38.55c1.46-.38 2.7-1.02 3.5-1.5.96.3 2 .45 3.04.45 4.83 0 8.75-3.36 8.75-7.5s-3.92-7.5-8.75-7.5Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.nav.heading">Navegación</h4>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.inicio">Inicio</a></li>
+          <li><a href="servicios.html" data-i18n="nav.servicios">Servicios</a></li>
+          <li><a href="nosotros.html" data-i18n="nav.nosotros">Nosotros</a></li>
+          <li><a href="index.html#proceso" data-i18n="nav.proceso">Cómo funciona</a></li>
+          <li><a href="index.html#faq" data-i18n="nav.faq">Preguntas frecuentes</a></li>
+          <li><a href="contacto.html" data-i18n="nav.contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.services.heading">Servicios</h4>
+        <ul>
+          <li><a href="servicios.html#apertura-formalizacion-negocios" data-i18n="svc1.title">Apertura y formalización de negocios</a></li>
+          <li><a href="servicios.html#servicios-contables-tributarios" data-i18n="svc2.title">Servicios contables y tributarios</a></li>
+          <li><a href="servicios.html#gestion-empresarial" data-i18n="svc3.title">Gestión empresarial</a></li>
+          <li><a href="servicios.html#licitaciones-contratacion-publica" data-i18n="svc4.title">Licitaciones y contratación pública</a></li>
+          <li><a href="servicios.html#proteccion-empresarial" data-i18n="svc5.title">Protección empresarial</a></li>
+          <li><a href="servicios.html#gestion-laboral" data-i18n="svc6.title">Gestión laboral</a></li>
+          <li><a href="servicios.html#regularizacion-cobro-administrativo" data-i18n="svc7.title">Regularización y cobro administrativo</a></li>
+          <li><a href="servicios.html#asesoria-crecimiento-empresarial" data-i18n="svc8.title">Asesoría y crecimiento empresarial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact.heading">Contacto</h4>
+        <ul>
+          <li><a href="#" data-whatsapp-link data-i18n="footer.contact.whatsapp">Escribir por WhatsApp</a></li>
+          <li><a href="mailto:info.consultoriaempresarialcr@gmail.com">Correo: info.consultoriaempresarialcr@gmail.com</a></li>
+          <li data-i18n="footer.contact.location">Ubicación: Costa Rica</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n-html="footer.copyright">© <span data-current-year>2026</span> Consultorías Empresariales. Todos los derechos reservados.</span>
+      <div class="footer-legal">
+        <a href="#" data-i18n="footer.legal.privacy">Política de privacidad</a>
+        <a href="#" data-i18n="footer.legal.terms">Términos de uso</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="#" data-whatsapp-link aria-label="Escribir por WhatsApp" data-i18n-aria="wa.float.aria">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.04 3C8.86 3 3.02 8.73 3.02 15.79c0 2.25.6 4.45 1.74 6.37L3 28.57l6.62-1.7a13.16 13.16 0 0 0 6.41 1.65h.01c7.18 0 13.02-5.73 13.02-12.78C29.06 8.72 23.22 3 16.04 3Zm0 23.36h-.01a10.96 10.96 0 0 1-5.58-1.51l-.4-.23-3.93 1.01 1.05-3.76-.26-.39a10.53 10.53 0 0 1-1.72-5.69c0-5.87 4.87-10.64 10.86-10.64 5.98 0 10.85 4.77 10.85 10.64 0 5.86-4.87 10.57-10.86 10.57Zm5.96-7.92c-.33-.16-1.94-.94-2.24-1.04-.3-.11-.52-.16-.74.16-.22.32-.85 1.04-1.04 1.26-.19.21-.38.24-.71.08-.33-.16-1.38-.5-2.63-1.58a9.8 9.8 0 0 1-1.82-2.22c-.19-.32-.02-.5.14-.66.15-.14.33-.37.49-.56.16-.18.22-.32.33-.53.11-.21.05-.4-.03-.56-.08-.16-.74-1.75-1.01-2.4-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.67 0 1.58 1.17 3.1 1.33 3.31.16.21 2.3 3.45 5.57 4.84.78.33 1.39.53 1.86.68.78.24 1.49.21 2.05.13.63-.09 1.94-.78 2.21-1.53.27-.75.27-1.39.19-1.53-.08-.13-.3-.21-.63-.37Z"/></svg>
+</a>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+
+
+<script id="service-focus-controller">
+(() => {
+  'use strict';
+
+  const CATEGORY_IDS = ["apertura-formalizacion-negocios", "servicios-contables-tributarios", "gestion-empresarial", "licitaciones-contratacion-publica", "proteccion-empresarial", "gestion-laboral", "regularizacion-cobro-administrativo", "asesoria-crecimiento-empresarial"];
+  const SERVICE_DESCRIPTIONS = {"Inscripción en Hacienda":{"es":"Le guiamos en el proceso de inscripción tributaria y revisamos junto a usted la información necesaria para registrar correctamente su actividad económica ante la Administración Tributaria.","en":"Support with the tax registration process, including a review of the information needed to properly register your economic activity with the Tax Administration."},"Patente Municipal":{"es":"Revisamos con usted los requisitos aplicables y le acompañamos en el trámite de patente municipal, según su actividad comercial y la municipalidad correspondiente.","en":"A review of the requirements applicable to your business activity, together with assistance in preparing the municipal business license process for the relevant municipality."},"Permiso de Funcionamiento del Ministerio de Salud":{"es":"Le ayudamos a preparar y revisar los requisitos aplicables para gestionar el permiso de funcionamiento ante el Ministerio de Salud.","en":"Assistance in identifying, preparing, and reviewing the requirements that may apply when requesting an operating permit from the Ministry of Health."},"Inscripción ante la CCSS":{"es":"Revisamos su situación y le acompañamos en las gestiones de inscripción que correspondan ante la CCSS, según las características de su actividad.","en":"An individual review of your circumstances to identify and address the CCSS registration steps that may apply to your type of activity."},"Inscripción como Trabajador Independiente":{"es":"Le explicamos el proceso de inscripción como trabajador independiente y qué documentación podría aplicar a su caso particular.","en":"A clear explanation of the self-employed registration process and the documentation that may be relevant to your particular circumstances."},"Póliza de Riesgos del Trabajo (INS)":{"es":"Le ayudamos a reunir la información necesaria para gestionar la póliza de riesgos del trabajo que corresponde a su actividad y estructura laboral.","en":"Assistance in organizing the information needed to request the occupational risk insurance policy applicable to your activity and workforce structure."},"Trámite FODESAF":{"es":"Revisamos junto a usted los requisitos y la documentación vinculados al trámite FODESAF que corresponda a la situación de su empresa.","en":"A structured review of the requirements and documentation associated with the FODESAF procedure relevant to your company’s circumstances."},"Registro PYME":{"es":"Le acompañamos en la revisión de requisitos y en la preparación del Registro PYME, conforme a la condición y documentación de su empresa.","en":"Support in reviewing eligibility-related requirements and preparing the information needed for SME (PYME) Registration based on your company’s status and documentation."},"Trámites de Patentes Comerciales":{"es":"Le orientamos en la gestión de trámites relacionados con patentes comerciales, considerando su actividad y la municipalidad correspondiente.","en":"Practical assistance with commercial license procedures, taking into account your business activity and the requirements of the relevant municipality."},"Presentación Anual relacionada con Patentes Comerciales":{"es":"Revisamos con usted la obligación anual aplicable y preparamos la información necesaria para presentarla dentro del plazo correspondiente.","en":"A review of the applicable annual obligation and preparation of the information needed for filing within the corresponding deadline."},"Acompañamiento en obligaciones relacionadas con Patentes Comerciales":{"es":"Revisamos las obligaciones relacionadas con su patente comercial para identificar gestiones pendientes y orientarle sobre los próximos pasos.","en":"A review of obligations linked to your commercial license to identify pending matters and clarify the next steps that may be required."},"Presentación de Declaraciones Tributarias":{"es":"Le apoyamos en organizar su información y presentar las declaraciones tributarias que le correspondan, conforme a sus obligaciones registradas.","en":"Support in organizing the relevant information and filing the tax returns that correspond to your registered obligations."},"Estados Financieros":{"es":"Le ayudamos a preparar y organizar su información financiera, para contar con una visión estructurada de la situación y los resultados de su empresa.","en":"Preparation and organization of financial information to provide a structured view of your company’s financial position and results."},"Certificaciones de Ingresos (CPA)":{"es":"Le orientamos en reunir la información y documentación necesaria para gestionar certificaciones de ingresos emitidas por un Contador Público Autorizado.","en":"Assistance in gathering the information and documentation needed to request income certifications issued by a Certified Public Accountant (CPA)."},"Inscripción y Desinscripción de Actividades Económicas":{"es":"Le acompañamos en el alta o la baja de actividades económicas y en la revisión de la información asociada a ese trámite.","en":"Support with the registration or deregistration of economic activities, including a review of the information associated with the procedure."},"Actualización de Obligaciones Tributarias":{"es":"Revisamos su situación registral y le orientamos en la actualización de las obligaciones tributarias que correspondan a su actividad económica.","en":"A review of your registered tax status to identify and address updates to the obligations associated with your economic activity."},"Asesoría Tributaria":{"es":"Analizamos sus consultas tributarias y le explicamos sus obligaciones, alternativas y próximos pasos según su situación particular.","en":"An individual review of your tax questions, with clear explanations of relevant obligations, available alternatives, and possible next steps."},"Constitución de Sociedades":{"es":"Le acompañamos en coordinar y revisar los pasos necesarios para constituir una sociedad, de acuerdo con las necesidades de su negocio.","en":"Support in coordinating and reviewing the steps involved in forming a company, based on the structure and needs of your business."},"Personería Jurídica y Certificaciones":{"es":"Le ayudamos a gestionar personerías jurídicas y otras certificaciones que suelen requerirse en trámites empresariales.","en":"Assistance with obtaining legal representation certificates and other certifications commonly required for business and administrative procedures."},"Apertura de Cuentas Empresariales":{"es":"Le orientamos en preparar y revisar los requisitos para abrir cuentas empresariales ante la entidad financiera correspondiente.","en":"Practical support in preparing and reviewing the requirements requested by the relevant financial institution for opening a business account."},"Firma Digital y Acompañamiento en su Uso":{"es":"Le explicamos qué es la firma digital y le acompañamos en su uso práctico para trámites y gestiones empresariales compatibles.","en":"Clear guidance on what a digital signature is and how it can be used in compatible business and administrative procedures."},"Facturación Electrónica":{"es":"Le orientamos en la puesta en marcha y el uso de la facturación electrónica, conforme a las necesidades operativas de su actividad.","en":"Assistance with the initial setup and practical use of electronic invoicing according to the operational needs of your activity."},"Actualización de Datos Empresariales":{"es":"Le apoyamos en revisar y actualizar la información empresarial que suelen solicitar distintos registros y gestiones administrativas.","en":"Support in reviewing and updating business information commonly requested across registries and administrative procedures."},"Inscripción en SICOP":{"es":"Le acompañamos en revisar los requisitos y completar la inscripción en SICOP, para que pueda participar como proveedor potencial.","en":"Assistance in reviewing the applicable requirements and completing SICOP registration so your business can participate as a potential supplier."},"Actualización de Proveedores en SICOP":{"es":"Le apoyamos en revisar y mantener actualizada la información de proveedor que tiene registrada en SICOP.","en":"A review of your supplier profile and support in keeping the information registered in SICOP accurate and up to date."},"Acompañamiento para Participar en Licitaciones":{"es":"Le orientamos en organizar su participación, revisar la documentación y dar seguimiento a los requisitos de la contratación correspondiente.","en":"Practical support in organizing your participation, reviewing documentation, and tracking the requirements of the relevant procurement process."},"Revisión de Requisitos y Documentación":{"es":"Revisamos los requisitos y documentos del proceso para ayudarle a identificar información pendiente y presentarse de forma más ordenada.","en":"A structured review of process requirements and supporting documents to identify missing information and prepare a more orderly submission."},"Asesoría en Contratación Pública":{"es":"Le orientamos sobre los procesos de contratación pública, sus requisitos y los pasos aplicables a cada caso, sin prometer adjudicaciones.","en":"Clear guidance on public procurement processes, applicable requirements, and case-specific steps. No contract award or selection outcome is guaranteed."},"Registro de Marca":{"es":"Le orientamos en preparar y gestionar el registro de su marca, incluyendo la revisión inicial de la información y los requisitos aplicables.","en":"Support in preparing a trademark registration application, including an initial review of the information and requirements that may apply."},"Registro de Nombre Comercial":{"es":"Le acompañamos en preparar el trámite de registro de nombre comercial y en revisar los requisitos correspondientes.","en":"Assistance in preparing a trade name registration request and reviewing the corresponding requirements."},"Renovación de Marca":{"es":"Le ayudamos a revisar la vigencia de su marca y a preparar la gestión de renovación cuando corresponda.","en":"A review of the trademark’s current status and assistance in preparing the renewal process when applicable."},"Asesoría para Protección de Activos Empresariales":{"es":"Analizamos junto a usted las necesidades de protección de su empresa y le orientamos sobre posibles gestiones para resguardar sus activos.","en":"An assessment of your company’s protection needs, with guidance on possible measures for safeguarding identified business assets."},"Inscripción Patronal ante la CCSS":{"es":"Le acompañamos en revisar los requisitos y realizar las gestiones relacionadas con su inscripción patronal ante la CCSS.","en":"Support in reviewing the requirements and completing the administrative steps associated with employer registration before the CCSS."},"Planillas y Reportes Laborales":{"es":"Le apoyamos en organizar la información necesaria para sus planillas y los reportes laborales que le correspondan.","en":"Assistance in organizing the information needed for the payroll filings and labor reports applicable to your business."},"Inclusión y Exclusión de Colaboradores":{"es":"Le orientamos en las gestiones administrativas para incluir o excluir colaboradores de su planilla, según corresponda.","en":"Practical guidance on the administrative steps involved in adding or removing employees from payroll records, as applicable."},"Asesoría en Obligaciones Patronales":{"es":"Le ayudamos a comprender y organizar sus obligaciones como patrono en relación con la gestión de su personal.","en":"Clear guidance to help you understand and organize employer obligations related to workforce administration."},"Prescripción de Deudas":{"es":"Revisamos la situación y los antecedentes disponibles para determinar si corresponde analizar una posible prescripción, y los pasos que aplicarían. No se presume ni garantiza su procedencia.","en":"A review of the available facts and background to determine whether a statute-of-limitations analysis may be appropriate and what steps could apply. Eligibility is neither presumed nor guaranteed."},"Arreglos de Pago":{"es":"Le orientamos en revisar su situación y preparar la gestión de posibles arreglos de pago, sujetos siempre a la valoración y aprobación de la entidad correspondiente.","en":"An assessment of your situation and assistance in preparing a possible payment arrangement request, always subject to review and approval by the relevant institution."},"Regularización ante Hacienda y CCSS":{"es":"Analizamos su situación para identificar obligaciones o gestiones pendientes y le orientamos en un proceso ordenado de regularización ante las entidades correspondientes.","en":"An analysis of your circumstances to identify pending obligations or procedures and organize the steps toward regularization before the relevant institutions."},"Estudios de Situación Empresarial":{"es":"Realizamos una revisión estructurada de la información disponible sobre su empresa para identificar hallazgos, pendientes y posibles líneas de acción.","en":"A structured review of available company information to identify findings, outstanding matters, and potential courses of action."},"Diagnóstico Empresarial":{"es":"Analizamos áreas clave de su empresa para identificar oportunidades de mejora, necesidades prioritarias y los próximos pasos a considerar.","en":"An assessment of key business areas to identify improvement opportunities, priority needs, and practical next steps to consider."},"Planificación Administrativa":{"es":"Le apoyamos en ordenar objetivos, responsabilidades y acciones administrativas, para avanzar con mayor claridad y mejor seguimiento.","en":"Support in organizing objectives, responsibilities, and administrative actions to improve clarity, coordination, and follow-up."},"Asesoría para Emprendedores":{"es":"Le orientamos en las decisiones iniciales de organización, formalización y gestión, para construir una base empresarial más ordenada.","en":"Practical guidance on early decisions involving organization, formalization, and management, helping establish a more structured business foundation."},"Acompañamiento en Procesos de Crecimiento":{"es":"Le acompañamos en revisar procesos, prioridades y necesidades administrativas propias de las etapas de crecimiento de su empresa.","en":"A focused review of processes, priorities, and administrative needs that commonly arise as a company grows."},"Orientación para Acceso a Financiamiento":{"es":"Le orientamos en preparar y revisar la información necesaria para explorar alternativas de financiamiento, sin garantizar su aprobación ni desembolso.","en":"Assistance in preparing and reviewing the information needed to explore financing alternatives. Approval and disbursement remain subject to the relevant provider and are not guaranteed."}};
+  const details = [...document.querySelectorAll('.service-detail[id]')]
+    .filter(el => CATEGORY_IDS.includes(el.id));
+
+  const currentLang = () => (document.documentElement.lang || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+  const copy = () => currentLang() === 'en' ? {
+    back:'Back to services',
+    showing:'Showing only this category',
+    interested:'Information and inquiry',
+    whatsapp:'Ask on WhatsApp',
+    form:'Send an inquiry',
+    close:'Close information',
+    waPrefix:'Hello, I would like information about'
+  } : {
+    back:'Volver a servicios',
+    showing:'Mostrando únicamente esta categoría',
+    interested:'Información y consulta',
+    whatsapp:'Consultar por WhatsApp',
+    form:'Enviar consulta',
+    close:'Cerrar información',
+    waPrefix:'Hola, deseo información sobre'
+  };
+
+  function categoryFromHash(){
+    const id = decodeURIComponent(location.hash.slice(1));
+    return CATEGORY_IDS.includes(id) ? id : null;
+  }
+
+  function closePanels(){
+    document.querySelectorAll('.service-action-panel').forEach(p => p.hidden = true);
+    document.body.classList.remove('service-mobile-modal-open');
+    document.querySelectorAll('.service-choice[aria-expanded="true"]').forEach(i => i.setAttribute('aria-expanded','false'));
+  }
+
+  function scrollToServiceFinder({behavior='auto'} = {}){
+    const finder = document.querySelector('[data-service-finder]');
+    if(!finder) return;
+
+    const header = document.querySelector('.site-header');
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    const extraGap = window.matchMedia('(max-width: 640px)').matches ? 14 : 22;
+    const top = finder.getBoundingClientRect().top + window.scrollY - headerHeight - extraGap;
+
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior
+    });
+  }
+
+  function renderFocus({scroll=false} = {}){
+    const id = categoryFromHash();
+    closePanels();
+    details.forEach(el => el.classList.toggle('is-focused-service', el.id === id));
+    document.body.classList.toggle('service-focus-active', !!id);
+    const t = copy();
+    if(id && scroll){
+      scrollToServiceFinder({behavior:'smooth'});
+    }
+  }
+
+
+  window.addEventListener('hashchange', () => {
+    renderFocus({scroll:false});
+    requestAnimationFrame(() => scrollToServiceFinder({behavior:'smooth'}));
+  });
+
+  window.addEventListener('popstate', () => {
+    renderFocus({scroll:false});
+    if(categoryFromHash()){
+      requestAnimationFrame(() => scrollToServiceFinder({behavior:'auto'}));
+    }
+  });
+
+  details.forEach(detail => {
+    detail.querySelectorAll('ul li').forEach(li => {
+      if(li.closest('.service-action-panel')) return;
+      li.classList.add('service-choice');
+      li.tabIndex = 0;
+      li.setAttribute('role','button');
+      li.setAttribute('aria-expanded','false');
+      li.dataset.serviceName = li.textContent.trim().replace(/\s+/g,' ');
+      const activate = () => openActions(detail, li);
+      li.addEventListener('click', activate);
+      li.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); activate(); }
+      });
+    });
+  });
+
+  function openActions(detail, choice){
+    const t = copy();
+    const serviceName = choice.dataset.serviceName;
+    const description = SERVICE_DESCRIPTIONS[serviceName]?.[currentLang()]
+      || (currentLang() === 'en'
+        ? 'We provide professional guidance according to the circumstances and applicable requirements of your case.'
+        : 'Brindamos orientación profesional según las circunstancias y requisitos aplicables a su caso.');
+
+    let panel = detail.querySelector('.service-action-panel');
+    detail.querySelectorAll('.service-choice').forEach(i => i.setAttribute('aria-expanded', String(i === choice)));
+
+    if(!panel){
+      panel = document.createElement('div');
+      panel.className = 'service-action-panel';
+      panel.innerHTML = `
+        <div class="service-action-panel__top">
+          <div class="service-action-panel__content">
+            <p class="service-action-panel__eyebrow"></p>
+            <h4></h4>
+            <p class="service-action-panel__description"></p>
+          </div>
+          <button class="service-action-panel__close" type="button" aria-label="Cerrar información">×</button>
+        </div>
+        <div class="service-action-panel__actions">
+          <a class="btn btn-primary" href="#" data-context-whatsapp></a>
+          <a class="btn btn-secondary" href="#" data-context-form></a>
+        </div>`;
+      detail.appendChild(panel);
+      panel.querySelector('.service-action-panel__close').addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        panel.hidden = true;
+        document.body.classList.remove('service-mobile-modal-open');
+        detail.querySelectorAll('.service-choice').forEach(i => i.setAttribute('aria-expanded','false'));
+      });
+    }
+
+    panel.querySelector('.service-action-panel__eyebrow').textContent = t.interested;
+    panel.querySelector('h4').textContent = serviceName;
+    panel.querySelector('.service-action-panel__description').textContent = description;
+    panel.querySelector('.service-action-panel__close').setAttribute('aria-label', t.close);
+
+    const wa = panel.querySelector('[data-context-whatsapp]');
+    wa.textContent = t.whatsapp;
+    wa.setAttribute('data-whatsapp-link','');
+    wa.setAttribute('data-whatsapp-message', `${t.waPrefix} ${serviceName}.`);
+
+    const form = panel.querySelector('[data-context-form]');
+    form.textContent = t.form;
+    form.href = `contacto.html?servicio=${encodeURIComponent(serviceName)}`;
+
+    panel.hidden = false;
+    document.body.classList.add('service-mobile-modal-open');
+  }
+
+  // Al cambiar ES/EN, actualiza la interfaz y cualquier ficha abierta sin perder selección.
+  const langObserver = new MutationObserver(() => {
+    const openChoice = document.querySelector('.service-choice[aria-expanded="true"]');
+    const openDetail = openChoice?.closest('.service-detail');
+    renderFocus();
+    if(openChoice && openDetail) openActions(openDetail, openChoice);
+  });
+  langObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+  renderFocus({scroll:false});
+
+  // Si se entra desde "Conocer más" con #categoria:
+  // conserva la categoría seleccionada, pero muestra primero el Buscador Inteligente.
+  if(categoryFromHash()){
+    if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    const forceFinderPosition = () => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => scrollToServiceFinder({behavior:'auto'}));
+      });
+    };
+
+    forceFinderPosition();
+    window.addEventListener('DOMContentLoaded', forceFinderPosition, {once:true});
+    window.addEventListener('load', forceFinderPosition, {once:true});
+    window.addEventListener('pageshow', forceFinderPosition, {once:true});
+  }
+})();
+</script>
+
+
+
+<script id="context-whatsapp-delegation">
+(() => {
+  'use strict';
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-context-whatsapp]');
+    if (!link) return;
+    event.preventDefault();
+
+    const message = link.getAttribute('data-whatsapp-message') || 'Hola, deseo información sobre sus servicios.';
+    const chooser = document.getElementById('whatsapp-chooser');
+
+    if (chooser) {
+      chooser.dataset.pendingMessage = message;
+      chooser.hidden = false;
+      chooser.setAttribute('aria-hidden','false');
+      document.body.classList.add('wa-chooser-open');
+      chooser.querySelector('button, a')?.focus();
+      return;
+    }
+
+    const fallback = document.querySelector('[data-whatsapp-link]:not([data-context-whatsapp])');
+    if (fallback) {
+      fallback.setAttribute('data-whatsapp-message', message);
+      fallback.click();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    const chooser = document.getElementById('whatsapp-chooser');
+    const option = event.target.closest('#whatsapp-chooser a[href*="wa.me"], #whatsapp-chooser a[href*="api.whatsapp.com"]');
+    if (!chooser || !option || !chooser.dataset.pendingMessage) return;
+    const url = new URL(option.href);
+    url.searchParams.set('text', chooser.dataset.pendingMessage);
+    option.href = url.toString();
+    delete chooser.dataset.pendingMessage;
+  }, true);
+})();
+</script>
+
+
+<script id="smart-service-finder-script">
+(function(){
+  'use strict';
+  const finder=document.querySelector('[data-service-finder]');
+  const input=document.querySelector('[data-service-search]');
+  const results=document.querySelector('[data-service-search-results]');
+  const status=document.querySelector('[data-service-search-status]');
+  const clearBtn=document.querySelector('[data-service-search-clear]');
+  if(!finder||!input||!results) return;
+
+  const aliases={
+    'hacienda':['asienda','impuestos','tributacion','renta','inscribir negocio','abrir negocio'],
+    'patente municipal':['patemte','permiso municipal','municipalidad','licencia comercial'],
+    'permiso de funcionamiento del ministerio de salud':['permiso salud','ministerio salud','salubridad','funcionamiento'],
+    'inscripcion ante la ccss':['caja','seguro social','ccss','asegurar'],
+    'trabajador independiente':['independiente','cuenta propia','autonomo'],
+    'poliza de riesgos del trabajo':['ins','riesgos','poliza laboral','seguro trabajo'],
+    'servicios contables y tributarios':['contabilidad','contavilidad','contador','impuestos','tributacion','declaraciones'],
+    'declaraciones tributarias':['declaracion','impuestos','iva','renta','tributos'],
+    'estados financieros':['balance','finanzas','estado financiero'],
+    'gestion laboral':['empleados','trabajadores','planilla','patrono','laboral','recursos humanos'],
+    'registro de marca':['marca','marcas','proteger marca','propiedad intelectual'],
+    'nombre comercial':['nombre empresa','registrar nombre','marca'],
+    'licitaciones y contratacion publica':['licitasion','licitasiones','sicop','gobierno','contratacion publica','oferta publica'],
+    'gestion empresarial':['empresa','sociedad','firma digital','factura electronica','administracion'],
+    'regularizacion y cobro administrativo':['deuda','cobro','arreglo pago','morosidad','regularizar'],
+    'asesoria y crecimiento empresarial':['crecer negocio','emprendedor','financiamiento','diagnostico','planificacion'],
+    'servicios':['sirvicios','servisio','servisios','tramites','tramite','ayuda','asesoria','consultoria']
+  };
+
+  const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+
+  function distance(a,b){
+    a=norm(a); b=norm(b);
+    if(!a.length) return b.length;if(!b.length) return a.length;
+    const row=Array.from({length:b.length+1},(_,i)=>i);
+    for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;
+      for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old;}
+    } return row[b.length];
+  }
+  function similarity(a,b){const m=Math.max(norm(a).length,norm(b).length);return m?1-distance(a,b)/m:1}
+
+  function buildIndex(){
+    const items=[];
+    document.querySelectorAll('.service-detail[id]').forEach(detail=>{
+      const cat=detail.querySelector('h3')?.textContent.trim()||'Servicios';
+      detail.querySelectorAll('ul li').forEach(li=>{
+        const name=li.textContent.trim().replace(/\s+/g,' ');
+        const key=norm(name), extra=[];
+        Object.entries(aliases).forEach(([k,vals])=>{if(key.includes(norm(k))||norm(k).includes(key)) extra.push(...vals)});
+        // aliases de categoría también cuentan
+        Object.entries(aliases).forEach(([k,vals])=>{if(norm(cat).includes(norm(k))||norm(k).includes(norm(cat))) extra.push(...vals)});
+        items.push({name,cat,id:detail.id,li,terms:[name,cat,...extra]});
+      });
+    });
+    return items;
+  }
+  let index=buildIndex();
+
+  function score(item,q){
+    const nq=norm(q); if(!nq) return 0;
+    let best=0;
+    for(const term of item.terms){
+      const nt=norm(term);
+      if(nt===nq) best=Math.max(best,1);
+      else if(nt.startsWith(nq)) best=Math.max(best,.94);
+      else if(nt.includes(nq)) best=Math.max(best,.9);
+      else if(nq.includes(nt)&&nt.length>3) best=Math.max(best,.86);
+      const qWords=nq.split(' '), tWords=nt.split(' ');
+      for(const qw of qWords) for(const tw of tWords){
+        if(qw.length>=3&&tw.length>=3){
+          const sim=similarity(qw,tw);
+          const threshold=Math.max(qw.length,tw.length)<=5?.72:.68;
+          if(sim>=threshold) best=Math.max(best,.55+sim*.35);
+        }
+      }
+      const simAll=similarity(nq,nt);
+      if(simAll>=.62) best=Math.max(best,.48+simAll*.38);
+    }
+    return best;
+  }
+
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const isEn=()=>document.documentElement.lang.toLowerCase().startsWith('en');
+
+  function localize(){
+    finder.querySelector('[data-finder-eyebrow]').textContent=isEn()?'SMART SEARCH':'BUSCADOR INTELIGENTE';
+    finder.querySelector('[data-finder-title]').textContent=isEn()?'What service do you need?':'¿Qué servicio necesita?';
+    finder.querySelector('[data-finder-intro]').textContent=isEn()
+      ?'Type a procedure, need, or related word. The search recognizes similar terms and common spelling mistakes.'
+      :'Escriba el nombre de un trámite, una necesidad o una palabra relacionada; el buscador reconoce términos parecidos y errores de escritura comunes.';
+    input.placeholder=isEn()?'E.g. taxes, employees, trademark…':'Ej.: Hacienda, patente, impuestos, empleados…';
+    input.setAttribute('aria-label',isEn()?'Search services and procedures':'Buscar servicios y trámites');
+  }
+
+  function render(){
+    const q=input.value.trim(); clearBtn.hidden=!q;
+    if(!q){
+      results.hidden=true;
+      results.innerHTML='';
+      status.textContent='';
+
+      // Al vaciar el buscador, restaurar la vista completa de servicios.
+      document.querySelectorAll('.service-detail[id]').forEach(el=>{
+        el.classList.remove('is-focused-service');
+      });
+      document.body.classList.remove('service-focus-active');
+      document.querySelectorAll('.service-action-panel').forEach(panel=>{
+        panel.hidden=true;
+      });
+      document.querySelectorAll('.service-choice[aria-expanded="true"]').forEach(li=>{
+        li.setAttribute('aria-expanded','false');
+      });
+      document.body.classList.remove('service-mobile-modal-open');
+      try{
+        if(location.hash && document.getElementById(location.hash.slice(1))?.classList.contains('service-detail')){
+          history.replaceState(null,'',location.pathname+location.search);
+        }
+      }catch(e){}
+      return;
+    }
+    index=buildIndex();
+    const found=index.map(x=>({x,s:score(x,q)})).filter(r=>r.s>=.60).sort((a,b)=>b.s-a.s).slice(0,7);
+    results.hidden=false;
+    if(!found.length){
+      status.textContent=isEn()?'No close matches found. Try another related word.':'No encontramos coincidencias cercanas. Pruebe con otra palabra relacionada.';
+      results.innerHTML='<div class="service-search-empty">'+(isEn()?'Try a broader term such as “taxes”, “employees” or “trademark”.':'Pruebe un término más general como “impuestos”, “empleados” o “marca”.')+'</div>';
+      return;
+    }
+    status.textContent=isEn()?`${found.length} suggested result${found.length===1?'':'s'}`:`${found.length} resultado${found.length===1?'':'s'} sugerido${found.length===1?'':'s'}`;
+    results.innerHTML=found.map((r,i)=>`<button type="button" class="service-search-result" data-search-hit="${i}">
+      <span><span class="service-search-result__name">${esc(r.x.name)}</span><span class="service-search-result__category">${esc(r.x.cat)}</span></span>
+      <span class="service-search-result__arrow" aria-hidden="true">→</span></button>`).join('');
+    results.querySelectorAll('[data-search-hit]').forEach((btn,i)=>btn.addEventListener('click',()=>{
+      const item=found[i].x;
+      const detail=document.getElementById(item.id);
+      if(!detail) return;
+
+      // Enfocar directamente la categoría, sin depender de HashChangeEvent.
+      document.querySelectorAll('.service-detail[id]').forEach(el=>{
+        el.classList.toggle('is-focused-service', el===detail);
+      });
+      document.body.classList.add('service-focus-active');
+      try{ history.replaceState(null,'','#'+item.id); }catch(e){}
+
+      // Buscar el LI real ya preparado por la lógica existente.
+      const choices=[...detail.querySelectorAll('li.service-choice')];
+      const target=choices.find(li=>norm(li.textContent)===norm(item.name)) || item.li;
+
+      // Cerrar paneles anteriores.
+      document.querySelectorAll('.service-action-panel').forEach(p=>p.hidden=true);
+      document.querySelectorAll('.service-choice[aria-expanded="true"]').forEach(li=>li.setAttribute('aria-expanded','false'));
+
+      // Abrir la ficha existente de Información y consulta.
+      if(target){
+        target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));
+      }
+    }));
+  }
+
+  let timer;
+  input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(render,90)});
+  input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!results.hidden){e.preventDefault();results.querySelector('button')?.focus()}});
+  clearBtn.addEventListener('click',()=>{input.value='';render();input.focus()});
+  new MutationObserver(()=>{localize();if(input.value)render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  localize();
+  finder.setAttribute('data-search-ready','true');
+})();
+</script>
+
+
+
+<style id="volver-atras-visible-css">
+@media (max-width: 900px){
+  .service-action-panel .volver-atras-visible{
+    display:flex !important;
+    position:static !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    min-height:54px !important;
+    margin:14px 0 0 !important;
+    padding:14px 18px !important;
+    box-sizing:border-box !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex-direction:row !important;
+    gap:10px !important;
+    border:1px solid #c99a2f !important;
+    border-radius:8px !important;
+    background:transparent !important;
+    color:inherit !important;
+    font:inherit !important;
+    font-weight:800 !important;
+    line-height:1.2 !important;
+    text-align:center !important;
+    white-space:nowrap !important;
+    writing-mode:horizontal-tb !important;
+    word-break:keep-all !important;
+    overflow-wrap:normal !important;
+    cursor:pointer !important;
+  }
+  .service-action-panel .volver-atras-visible span{
+    display:inline-block !important;
+    width:auto !important;
+    white-space:nowrap !important;
+    writing-mode:horizontal-tb !important;
+  }
+}
+@media (min-width: 901px){
+  .volver-atras-visible{display:none !important;}
+}
+</style>
+
+
+<script id="mobile-services-stable-controller">
+(() => {
+  'use strict';
+
+  function closePanelOnly(panel) {
+    if (!panel) return;
+    panel.hidden = true;
+    document.body.classList.remove('service-mobile-modal-open');
+    document.querySelectorAll('.service-choice[aria-expanded="true"]').forEach(item => {
+      item.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function installPanelBackButtons() {
+    document.querySelectorAll('.service-action-panel').forEach(panel => {
+      if (panel.querySelector('.volver-atras-visible')) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'volver-atras-visible';
+      btn.innerHTML = '<span aria-hidden="true">↑</span><span>Volver al inicio</span>';
+
+      btn.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        closePanelOnly(panel);
+
+        /* Este botón sí lleva al inicio de la página.
+           Sin transición ni desplazamiento suave. */
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: 'auto'
+        });
+      });
+
+      panel.appendChild(btn);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', installPanelBackButtons);
+
+  const observer = new MutationObserver(() => installPanelBackButtons());
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+
+  window.addEventListener('pageshow', () => {
+    const openPanel = document.querySelector('.service-action-panel:not([hidden])');
+    if (!openPanel) document.body.classList.remove('service-mobile-modal-open');
+  });
+})();
+</script>
+
+</body>
+</html>
