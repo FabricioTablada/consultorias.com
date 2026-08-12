@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios — Consultorías Empresariales</title>
+<meta name="description" content="Catálogo completo de las ocho áreas de acompañamiento de Consultorías Empresariales: formalización, contable, laboral, SICOP, protección y más.">
+<link rel="canonical" href="https://consultoriacr.netlify.app/servicios.html">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#F3EDE1;--bone-2:#EAE1D0;--bone-3:#DCD0B8;
+  --ink:#1A1613;--ink-2:#3B3128;--ink-mute:#6B5D50;
+  --terra:#D2481C;--terra-2:#B33814;--moss:#2B4A2E;
+  --line:rgba(26,22,19,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bone);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink);text-decoration:none}
+a:hover{color:var(--terra)}
+button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--terra);color:var(--bone)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--terra);z-index:150;width:0%}
+
+/* HEADER */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 0;transition:all .4s ease;mix-blend-mode:difference}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;color:#fff}
+.hdr a{color:#fff}
+.hdr.solid{mix-blend-mode:normal;background:rgba(243,237,225,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 0}
+.hdr.solid .wrap,.hdr.solid a{color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-weight:400;font-size:20px;letter-spacing:-.01em}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--terra);animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+.nav{display:flex;gap:36px;font-size:14px;font-weight:500}
+.nav a{position:relative;padding:6px 0}
+.nav a.on::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hcta{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid currentColor;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em;transition:all .3s}
+.hcta:hover{background:var(--terra);border-color:var(--terra);color:#fff !important}
+.hcta .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Shared type */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-mute)}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--terra)}
+.h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(44px,7vw,120px);line-height:.96;letter-spacing:-.045em;text-wrap:balance}
+.h2 em{font-style:italic;color:var(--terra);font-weight:300}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* HERO — catalogue with split-flap */
+.hero{position:relative;padding:180px 0 100px;background:var(--bone);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-topline{display:flex;justify-content:space-between;align-items:center;padding-bottom:32px;border-bottom:1px solid var(--line);margin-bottom:60px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--ink-mute)}
+.hero-topline .crumbs{display:flex;gap:10px;align-items:center}
+.hero-topline .crumbs .sep{opacity:.4}
+.hero-topline .crumbs .cur{color:var(--terra)}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:80px;align-items:end}
+.hero-title{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(56px,10vw,180px);line-height:.9;letter-spacing:-.055em;text-wrap:balance}
+.hero-title .row{display:block;overflow:hidden;padding:.08em 0;margin:-.04em 0}
+.hero-title .row span{display:inline-block;transform:translateY(110%);animation:rise 1.2s cubic-bezier(.2,.7,.15,1) forwards}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-title em{font-style:italic;background:linear-gradient(100deg,var(--terra),#F3A968,var(--terra));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-title .r1 span{animation-delay:.05s}.hero-title .r2 span{animation-delay:.18s}.hero-title .r3 span{animation-delay:.32s}
+
+/* Split-flap counter */
+.flap-panel{background:var(--ink);border-radius:12px;padding:32px;color:var(--bone);position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(26,22,19,.25);opacity:0;animation:panelIn 1s cubic-bezier(.2,.7,.15,1) .6s forwards}
+@keyframes panelIn{to{opacity:1}}
+.flap-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(210,72,28,.18),transparent 60%);pointer-events:none}
+.flap-lbl{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:rgba(243,237,225,.55);font-weight:600;display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;position:relative;z-index:1}
+.flap-lbl .live{display:inline-flex;align-items:center;gap:8px}
+.flap-lbl .live::before{content:"";width:6px;height:6px;background:var(--terra);border-radius:50%;animation:pulse 2s infinite}
+.flap-board{position:relative;z-index:1;background:#0a0806;border-radius:6px;padding:24px 26px;font-family:'Fraunces',serif;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(243,237,225,.08)}
+.flap-row{display:flex;align-items:baseline;gap:18px;line-height:1.1;padding:2px 0}
+.flap-row.next{opacity:.45}
+.flap-num{font-family:'Fraunces',serif;font-size:44px;font-weight:300;letter-spacing:-.02em;color:var(--terra);min-width:70px;font-variant-numeric:tabular-nums;line-height:1}
+.flap-txt{font-family:'Fraunces',serif;font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flap-row.next .flap-num{font-size:22px;color:var(--ink-mute);min-width:70px}
+.flap-row.next .flap-txt{font-size:18px;color:rgba(243,237,225,.5)}
+.flap-anim{display:inline-block;animation:flapUp .5s cubic-bezier(.7,0,.2,1)}
+@keyframes flapUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.flap-meta{margin-top:16px;padding-top:16px;border-top:1px solid rgba(243,237,225,.1);display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;color:rgba(243,237,225,.55);font-weight:500;position:relative;z-index:1}
+.flap-meta .cur{color:var(--terra);font-weight:600}
+
+.hero-foot{margin-top:80px;display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:end;opacity:0;animation:fade 1s ease 1s forwards}
+@keyframes fade{to{opacity:1}}
+.hero-foot p{font-size:19px;line-height:1.55;color:var(--ink-2);max-width:52ch}
+.hero-cta-block{display:flex;flex-direction:column;gap:14px}
+.btn-primary{position:relative;display:inline-flex;align-items:center;gap:14px;padding:22px 40px;background:var(--terra);color:#fff;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.01em;overflow:hidden;transition:all .4s;justify-content:center}
+.btn-primary::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.btn-primary:hover::before{transform:translateY(0)}
+.btn-primary>*{position:relative;z-index:2}
+.btn-primary .arr{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--terra);display:inline-flex;align-items:center;justify-content:center;transition:transform .4s}
+.btn-primary:hover .arr{transform:rotate(-45deg)}
+.cta-note{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-mute);text-align:center}
+
+/* MARQUEE (alternating rows) */
+.dbl-marquee{padding:20px 0;background:var(--ink);color:var(--bone);overflow:hidden;border-block:1px solid rgba(243,237,225,.1)}
+.dbl-marquee .m-row{display:flex;gap:60px;white-space:nowrap;font-family:'Fraunces',serif;font-size:clamp(28px,4vw,64px);font-weight:300;letter-spacing:-.02em;line-height:1;padding:14px 0}
+.dbl-marquee .m-row.a{animation:scrollL 40s linear infinite}
+.dbl-marquee .m-row.b{animation:scrollR 50s linear infinite}
+.dbl-marquee .m-row em{font-style:italic;color:var(--terra)}
+.dbl-marquee .m-row .star{align-self:center;width:.35em;height:.35em;background:var(--terra);border-radius:50%;flex-shrink:0}
+@keyframes scrollL{to{transform:translateX(-50%)}}
+@keyframes scrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* SECTION SHELL */
+.sec{padding:clamp(80px,10vw,140px) 0;position:relative}
+
+/* CATALOGUE LAYOUT — sticky index + services */
+.cat{background:var(--bone);position:relative}
+.cat-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px}
+.cat-head p{font-size:17px;line-height:1.55;color:var(--ink-2);max-width:44ch}
+.cat-grid{display:grid;grid-template-columns:280px 1fr;gap:60px;position:relative}
+.cat-index{position:sticky;top:120px;align-self:start;height:fit-content}
+.cat-index h4{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--ink-mute);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.cat-index h4::before{content:"";width:20px;height:1px;background:var(--terra)}
+.cat-idx-list{list-style:none;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
+.cat-idx-list li a{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink-2);transition:all .4s cubic-bezier(.7,0,.2,1);position:relative}
+.cat-idx-list .n{font-family:'Fraunces',serif;font-size:12px;color:var(--terra);letter-spacing:.05em;min-width:24px}
+.cat-idx-list li a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--terra);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.cat-idx-list li a:hover{color:var(--terra);padding-inline:14px}
+.cat-idx-list li a.act{color:var(--ink);padding-inline:14px}
+.cat-idx-list li a.act::before{transform:scaleY(1)}
+.cat-idx-list li a.done .n{color:var(--ink-mute)}
+
+.cat-idx-cta{margin-top:32px;padding:24px;background:var(--ink);color:var(--bone);border-radius:8px;font-size:13px;line-height:1.5}
+.cat-idx-cta strong{font-family:'Fraunces',serif;font-weight:400;font-size:20px;letter-spacing:-.01em;display:block;margin-bottom:8px;color:var(--bone)}
+.cat-idx-cta p{color:rgba(243,237,225,.65);margin-bottom:16px}
+.cat-idx-cta a{display:inline-flex;align-items:center;gap:8px;color:var(--terra);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+.cat-services{display:flex;flex-direction:column;gap:120px}
+
+/* SERVICE CARD */
+.svc{position:relative;scroll-margin-top:120px}
+.svc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.svc-idx{display:flex;align-items:baseline;gap:16px}
+.svc-idx .n{font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:80px;line-height:.9;color:var(--terra);letter-spacing:-.04em}
+.svc-idx .of{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-mute);font-weight:600;padding-bottom:12px}
+.svc-cat{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--ink-mute);padding-top:12px;display:flex;align-items:center;gap:10px}
+.svc-cat::before{content:"";width:20px;height:1px;background:var(--terra)}
+
+.svc-body{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+.svc:nth-child(even) .svc-body{grid-template-columns:1fr 1.1fr}
+.svc:nth-child(even) .svc-content{order:2}
+.svc:nth-child(even) .svc-visual{order:1}
+
+.svc-title{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.035em;margin-bottom:28px;text-wrap:balance;cursor:default}
+.svc-title em{font-style:italic;color:var(--terra);font-weight:300}
+.svc-title .wrd{display:inline-block;white-space:nowrap}
+.svc-title .ch{display:inline-block}
+.svc-title[data-scramble]:hover .ch{animation:scramble 1s ease}
+.svc-title[data-scramble]:hover .wrd:nth-child(2n) .ch{animation-delay:.05s}
+.svc-title[data-scramble]:hover .wrd:nth-child(3n) .ch{animation-delay:.1s}
+@keyframes scramble{0%{transform:translateY(0)}50%{transform:translateY(-8px);color:var(--terra)}100%{transform:translateY(0)}}
+.svc-desc{font-size:18px;line-height:1.6;color:var(--ink-2);margin-bottom:36px;max-width:52ch}
+.svc-includes{list-style:none;display:flex;flex-direction:column;gap:2px;margin-bottom:40px;border-top:1px solid var(--line)}
+.svc-includes li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2);transition:padding-inline .4s cubic-bezier(.7,0,.2,1)}
+.svc-includes li:hover{padding-inline:16px;color:var(--terra)}
+.svc-includes .tick{width:22px;height:22px;border:1px solid var(--terra);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--terra);flex-shrink:0;font-size:11px;font-weight:700}
+.svc-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.svc-actions .btn-primary{padding:16px 28px;font-size:14px}
+.svc-actions .lnk{font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line);padding:4px 0;transition:all .3s}
+.svc-actions .lnk:hover{border-color:var(--terra);color:var(--terra)}
+
+/* Service visual — unique per service */
+.svc-visual{position:relative;aspect-ratio:1/1;background:var(--bone-2);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.svc-visual.dark{background:var(--ink);color:var(--bone)}
+.svc-visual svg{width:100%;height:100%;display:block}
+.svc-visual .badge{position:absolute;top:20px;left:20px;font-family:'Fraunces',serif;font-style:italic;font-size:14px;color:var(--terra);z-index:2}
+.svc-visual .badge2{position:absolute;bottom:20px;right:20px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--ink-mute);z-index:2}
+.svc-visual.dark .badge2{color:rgba(243,237,225,.5)}
+.svc-visual .float{transform-origin:center;animation:float 8s ease-in-out infinite}
+.svc-visual .float2{transform-origin:center;animation:float 10s ease-in-out infinite reverse}
+.svc-visual .spin{transform-origin:center;animation:spin 30s linear infinite}
+.svc-visual .spinR{transform-origin:center;animation:spin 40s linear infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.svc-visual .puls{animation:pulseD 2s ease-in-out infinite}
+@keyframes pulseD{0%,100%{opacity:.3}50%{opacity:1}}
+.svc-visual .draw{stroke-dasharray:800;stroke-dashoffset:800;animation:drawIn 3s ease forwards infinite}
+@keyframes drawIn{0%{stroke-dashoffset:800}70%,100%{stroke-dashoffset:0}}
+
+/* COMPARISON TABLE */
+.comp{background:var(--bone-2);position:relative}
+.comp-head{text-align:center;margin-bottom:60px;max-width:800px;margin-inline:auto}
+.comp-head .eyebrow{justify-content:center}
+.comp-head p{margin-top:20px;font-size:17px;line-height:1.55;color:var(--ink-2)}
+.comp-table{background:var(--bone);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(26,22,19,.15)}
+.comp-row{display:grid;grid-template-columns:1.4fr repeat(3,1fr);border-bottom:1px solid var(--line);transition:background .3s}
+.comp-row:hover{background:var(--bone-2)}
+.comp-row:last-child{border-bottom:0}
+.comp-row.head{background:var(--ink);color:var(--bone)}
+.comp-row.head:hover{background:var(--ink)}
+.comp-cell{padding:24px 28px;font-size:14px;display:flex;align-items:center;gap:10px;border-right:1px solid var(--line);color:var(--ink-2)}
+.comp-cell:last-child{border-right:0}
+.comp-row.head .comp-cell{color:var(--bone);border-right-color:rgba(243,237,225,.1);font-family:'Fraunces',serif;font-weight:400;font-size:18px;letter-spacing:-.01em;font-style:italic}
+.comp-cell .tick{width:20px;height:20px;border-radius:50%;background:var(--terra);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.comp-cell .dash{color:var(--line);font-size:20px}
+.comp-cell .lbl{font-family:'Fraunces',serif;font-weight:400;font-size:17px;color:var(--ink);letter-spacing:-.01em}
+
+/* CTA banner */
+.cta-banner{background:var(--terra);color:#fff;padding:clamp(80px,10vw,140px) 0;overflow:hidden;position:relative}
+.cta-banner::before{content:"&";position:absolute;font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:600px;line-height:.8;top:50%;right:-60px;transform:translateY(-50%);opacity:.08;pointer-events:none}
+.cta-inner{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;position:relative;z-index:2}
+.cta-banner h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(44px,7vw,110px);line-height:.96;letter-spacing:-.045em;text-wrap:balance}
+.cta-banner h2 em{font-style:italic;font-weight:300}
+.cta-btn-dark{display:inline-flex;align-items:center;gap:16px;padding:26px 44px;background:var(--ink);color:#fff;border-radius:999px;font-size:16px;font-weight:600;transition:all .3s;white-space:nowrap}
+.cta-btn-dark:hover{background:#fff;color:var(--terra)}
+.cta-btn-dark .arr{width:36px;height:36px;border-radius:50%;background:var(--terra);color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:transform .3s}
+.cta-btn-dark:hover .arr{transform:rotate(-45deg)}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--bone);padding:80px 0 40px;border-top:1px solid rgba(243,237,225,.1)}
+.f-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(243,237,225,.1)}
+.f-brand p{margin-top:20px;font-size:14px;line-height:1.6;color:rgba(243,237,225,.6);max-width:34ch}
+.f-col h4{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,237,225,.5);margin-bottom:20px;font-weight:600}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.f-col a{color:rgba(243,237,225,.75);font-size:14px}
+.f-col a:hover{color:var(--terra)}
+.f-bot{display:flex;justify-content:space-between;padding-top:32px;font-size:12px;color:rgba(243,237,225,.5)}
+
+/* WA FLOAT */
+.wa{position:fixed;bottom:28px;right:28px;width:64px;height:64px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(37,211,102,.4);z-index:90;transition:transform .3s}
+.wa:hover{transform:scale(1.1) rotate(-6deg);color:#fff}
+.wa::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #25D366;opacity:.3;animation:pulseRing 2s infinite}
+@keyframes pulseRing{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.5);opacity:0}}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .nav{display:none}
+  .hcta{display:none}
+  .hero-grid,.hero-foot{grid-template-columns:1fr;gap:40px}
+  .cat-head{grid-template-columns:1fr;gap:32px}
+  .cat-grid{grid-template-columns:1fr;gap:0}
+  .cat-index{position:static;margin-bottom:40px}
+  .svc-body,.svc:nth-child(even) .svc-body{grid-template-columns:1fr;gap:32px}
+  .svc:nth-child(even) .svc-content,.svc:nth-child(even) .svc-visual{order:unset}
+  .cat-services{gap:80px}
+  .comp-row{grid-template-columns:1fr}
+  .comp-row.head{display:none}
+  .comp-cell{border-right:0;border-bottom:1px solid var(--line)}
+  .comp-cell:last-child{border-bottom:0}
+  .cta-inner{grid-template-columns:1fr;gap:32px}
+  .f-top{grid-template-columns:1fr 1fr;gap:40px}
+  .flap-num{font-size:36px;min-width:60px}
+  .flap-txt{font-size:24px}
+}
+@media (max-width:560px){
+  .hero-topline{flex-direction:column;gap:12px;align-items:flex-start}
+  .svc-head{flex-direction:column;gap:16px;align-items:flex-start}
+  .f-top{grid-template-columns:1fr}
+  .f-bot{flex-direction:column;gap:12px;text-align:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  .hero-title .row span{transform:none}
+}
+
+.burger{display:none;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:1024px){.burger{display:flex}}
+
+/* MOBILE NAV -- menu overlay (added: no existia en el diseno original) */
+.mnav-overlay{position:fixed;inset:0;z-index:190;background:var(--ink);color:var(--bone);display:flex;flex-direction:column;justify-content:center;padding:100px clamp(24px,7vw,64px) 48px;transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+.mnav-overlay.open{transform:translateY(0)}
+.mnav-close{position:absolute;top:22px;right:clamp(20px,4vw,64px);width:44px;height:44px;border:1px solid rgba(243,237,225,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--bone)}
+.mnav-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.mnav-list li{border-bottom:1px solid rgba(243,237,225,.12)}
+.mnav-list a{display:flex;align-items:baseline;gap:16px;padding:18px 2px;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,8vw,44px);letter-spacing:-.03em;color:var(--bone)}
+.mnav-list a small{font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:.2em;color:var(--terra);font-weight:600}
+.mnav-list a:hover{color:var(--terra)}
+.mnav-cta{margin-top:40px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.mnav-cta .btn-primary{width:100%;justify-content:center}
+html.mnav-lock,html.mnav-lock body{overflow:hidden}
+.burger{cursor:pointer}
+@media (min-width:1025px){.mnav-overlay,.mnav-close{display:none}}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="pbar"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span>Consultorías Empresariales</a>
+    <nav class="nav">
+      <a href="index.html#servicios" class="on">Servicios</a>
+      <a href="index.html#proceso">Proceso</a>
+      <a href="index.html#enfoque">Enfoque</a>
+      <a href="index.html#faq">Preguntas</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <a href="index.html#contacto" class="hcta"><span class="dot"></span>Consultar</a>
+    <button class="burger" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<div class="mnav-overlay" id="mnavOverlay" aria-hidden="true">
+  <button class="mnav-close" id="mnavClose" aria-label="Cerrar menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav>
+    <ul class="mnav-list">
+      <li><a href="servicios.html"><small>01</small>Servicios</a></li>
+      <li><a href="index.html#proceso"><small>02</small>Proceso</a></li>
+      <li><a href="index.html#enfoque"><small>03</small>Enfoque</a></li>
+      <li><a href="index.html#faq"><small>04</small>Preguntas</a></li>
+      <li><a href="index.html#contacto"><small>05</small>Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="mnav-cta">
+    <a href="index.html#contacto" class="btn-primary" id="mnavCtaBtn"><span>Consultar por WhatsApp</span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</div>
+
+
+<main>
+
+<!-- HERO catalogue -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-topline">
+      <div class="crumbs"><span>Índice</span><span class="sep">/</span><span class="cur">Servicios</span></div>
+      <span>Catálogo 2026 · Costa Rica</span>
+    </div>
+    <div class="hero-grid">
+      <h1 class="hero-title">
+        <span class="row r1"><span>Ocho áreas,</span></span>
+        <span class="row r2"><span>una <em>manera</em></span></span>
+        <span class="row r3"><span>de trabajar.</span></span>
+      </h1>
+      <div class="flap-panel">
+        <div class="flap-lbl"><span class="live">Ahora atendiendo</span><span>2026</span></div>
+        <div class="flap-board" id="flapBoard">
+          <div class="flap-row"><span class="flap-num" id="flapN">01</span><span class="flap-txt" id="flapT">Formalización</span></div>
+          <div class="flap-row next"><span class="flap-num" id="flapN2">02</span><span class="flap-txt" id="flapT2">Contable</span></div>
+        </div>
+        <div class="flap-meta"><span>Actualizado ahora</span><span class="cur">Nuevos casos ✓</span></div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <p>Desde abrir el negocio hasta ordenar la operación diaria y planear el crecimiento. Cada área es un acompañamiento con la misma metodología: escuchar, analizar, trazar y acompañar hasta el cierre.</p>
+      <div class="hero-cta-block">
+        <a href="index.html#contacto" class="btn-primary" data-magnetic>
+          <span>Consultar por WhatsApp</span>
+          <span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <span class="cta-note">Respuesta &lt; 24h · Sin compromiso</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOUBLE MARQUEE -->
+<div class="dbl-marquee" aria-hidden="true">
+  <div class="m-row a">
+    <span>Formalización</span><span class="star"></span><span><em>Contable</em></span><span class="star"></span>
+    <span>Tributario</span><span class="star"></span><span>Gestión empresarial</span><span class="star"></span>
+    <span><em>SICOP</em></span><span class="star"></span><span>Protección</span><span class="star"></span>
+    <span>Laboral · CCSS</span><span class="star"></span><span><em>Regularización</em></span><span class="star"></span>
+    <span>Crecimiento</span><span class="star"></span>
+    <span>Formalización</span><span class="star"></span><span><em>Contable</em></span><span class="star"></span>
+    <span>Tributario</span><span class="star"></span><span>Gestión empresarial</span><span class="star"></span>
+    <span><em>SICOP</em></span><span class="star"></span><span>Protección</span><span class="star"></span>
+    <span>Laboral · CCSS</span><span class="star"></span><span><em>Regularización</em></span><span class="star"></span>
+    <span>Crecimiento</span><span class="star"></span>
+  </div>
+  <div class="m-row b" style="font-size:clamp(14px,1.4vw,22px);color:rgba(243,237,225,.55);font-family:'Inter Tight',sans-serif;letter-spacing:.28em;text-transform:uppercase;font-weight:600">
+    <span>Sin costo inicial</span><span class="star"></span><span>Respuesta &lt; 24h</span><span class="star"></span>
+    <span>Confidencialidad total</span><span class="star"></span><span>100% virtual</span><span class="star"></span>
+    <span>Costa Rica</span><span class="star"></span><span>Lun–Vie · 8–16h</span><span class="star"></span>
+    <span>Consulta directa</span><span class="star"></span>
+    <span>Sin costo inicial</span><span class="star"></span><span>Respuesta &lt; 24h</span><span class="star"></span>
+    <span>Confidencialidad total</span><span class="star"></span><span>100% virtual</span><span class="star"></span>
+    <span>Costa Rica</span><span class="star"></span><span>Lun–Vie · 8–16h</span><span class="star"></span>
+    <span>Consulta directa</span><span class="star"></span>
+  </div>
+</div>
+
+<!-- CATALOGUE -->
+<section class="sec cat">
+  <div class="wrap">
+    <div class="cat-head">
+      <div class="reveal">
+        <span class="eyebrow">Qué hacemos</span>
+        <h2 class="h2" style="margin-top:24px">El <em>catálogo</em> completo.</h2>
+      </div>
+      <p class="reveal d1">Ocho áreas, cada una explicada con lo que incluye, cómo empieza y hasta dónde le acompañamos. Use el índice a la izquierda para saltar directo a la que le interesa.</p>
+    </div>
+
+    <div class="cat-grid">
+      <aside class="cat-index" id="catIndex">
+        <h4>Índice · 08 áreas</h4>
+        <ul class="cat-idx-list" id="catIdxList">
+          <li><a href="#s1" data-svc="s1"><span class="n">01</span>Apertura y formalización</a></li>
+          <li><a href="#s2" data-svc="s2"><span class="n">02</span>Contable y tributario</a></li>
+          <li><a href="#s3" data-svc="s3"><span class="n">03</span>Gestión empresarial</a></li>
+          <li><a href="#s4" data-svc="s4"><span class="n">04</span>Licitaciones · SICOP</a></li>
+          <li><a href="#s5" data-svc="s5"><span class="n">05</span>Protección empresarial</a></li>
+          <li><a href="#s6" data-svc="s6"><span class="n">06</span>Gestión laboral · CCSS</a></li>
+          <li><a href="#s7" data-svc="s7"><span class="n">07</span>Regularización y cobro</a></li>
+          <li><a href="#s8" data-svc="s8"><span class="n">08</span>Asesoría y crecimiento</a></li>
+        </ul>
+        <div class="cat-idx-cta">
+          <strong>¿No sabe cuál elegir?</strong>
+          <p>Cuéntenos su situación y le decimos qué área aplica.</p>
+          <a href="index.html#contacto">Consultar directo →</a>
+        </div>
+      </aside>
+
+      <div class="cat-services">
+
+        <!-- 01 -->
+        <article class="svc reveal" id="s1" data-svc="s1">
+          <div class="svc-head">
+            <div class="svc-idx"><span class="n">01</span><span class="of">de ocho</span></div>
+            <span class="svc-cat">Formalización</span>
+          </div>
+          <div class="svc-body">
+            <div class="svc-content">
+              <h3 class="svc-title" data-scramble><em>Apertura</em> y formalización de negocios.</h3>
+              <p class="svc-desc">Le acompañamos en la formalización de su negocio ante las entidades correspondientes, desde la inscripción inicial hasta sus obligaciones de patente. El primer trámite ordenado marca todos los que vienen.</p>
+              <ul class="svc-includes">
+                <li><span class="tick">✓</span>Inscripción como contribuyente en Hacienda</li>
+                <li><span class="tick">✓</span>Registro ante municipalidad y patente comercial</li>
+                <li><span class="tick">✓</span>Alta patronal ante la CCSS</li>
+                <li><span class="tick">✓</span>Orientación en obligaciones iniciales</li>
+              </ul>
+              <div class="svc-actions">
+                <a href="index.html#contacto" class="btn-primary" data-magnetic><span>Consultar</span><span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href="#s2" class="lnk">Siguiente área →</a>
+              </div>
+            </div>
+            <div class="svc-visual">
+              <span class="badge">Fig. I</span><span class="badge2">— punto de inicio</span>
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <defs><pattern id="p1" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D2481C" opacity=".2"/></pattern></defs>
+                <rect width="400" height="400" fill="url(#p1)"/>
+                <g class="spin" style="transform-origin:200px 200px">
+                  <circle cx="200" cy="200" r="150" fill="none" stroke="#1A1613" stroke-width="1" stroke-dasharray="4 8"/>
+                </g>
+                <g class="float">
+                  <rect x="130" y="130" width="140" height="140" fill="#F3EDE1" stroke="#1A1613" stroke-width="1.5" transform="rotate(-6 200 200)"/>
+                  <path d="M150 170h100M150 190h80M150 210h100M150 230h60" stroke="#1A1613" stroke-width="1" transform="rotate(-6 200 200)"/>
+                  <circle cx="230" cy="248" r="16" fill="#D2481C" transform="rotate(-6 200 200)"/>
+                  <path d="M223 248l5 5 9-10" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-6 200 200)"/>
+                </g>
+                <text x="20" y="380" font-family="Fraunces" font-style="italic" font-size="12" fill="#6B5D50">n.º 01 · registro</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="svc reveal" id="s2" data-svc="s2">
+          <div class="svc-head">
+            <div class="svc-idx"><span class="n">02</span><span class="of">de ocho</span></div>
+            <span class="svc-cat">Contable</span>
+          </div>
+          <div class="svc-body">
+            <div class="svc-content">
+              <h3 class="svc-title" data-scramble>Servicios <em>contables</em> y tributarios.</h3>
+              <p class="svc-desc">Le apoyamos con sus obligaciones contables y tributarias, desde la presentación de declaraciones hasta la asesoría fiscal permanente. Cuentas al día y decisiones con base real.</p>
+              <ul class="svc-includes">
+                <li><span class="tick">✓</span>Registros contables mensuales</li>
+                <li><span class="tick">✓</span>Declaraciones D-101, D-104, D-151</li>
+                <li><span class="tick">✓</span>Facturación electrónica y respaldo</li>
+                <li><span class="tick">✓</span>Estados financieros para decisiones</li>
+                <li><span class="tick">✓</span>Asesoría fiscal permanente</li>
+              </ul>
+              <div class="svc-actions">
+                <a href="index.html#contacto" class="btn-primary" data-magnetic><span>Consultar</span><span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href="#s3" class="lnk">Siguiente área →</a>
+              </div>
+            </div>
+            <div class="svc-visual dark">
+              <span class="badge">Fig. II</span><span class="badge2">— balance</span>
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <defs><pattern id="p2" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D2481C" opacity=".18"/></pattern></defs>
+                <rect width="400" height="400" fill="url(#p2)"/>
+                <g transform="translate(60 280)">
+                  <line x1="0" y1="0" x2="280" y2="0" stroke="#F3EDE1" stroke-width="1" opacity=".4"/>
+                  <rect x="10" y="-40" width="30" height="40" fill="#D2481C" class="puls"/>
+                  <rect x="55" y="-70" width="30" height="70" fill="#F3EDE1" opacity=".4"/>
+                  <rect x="100" y="-90" width="30" height="90" fill="#D2481C" class="puls" style="animation-delay:.3s"/>
+                  <rect x="145" y="-60" width="30" height="60" fill="#F3EDE1" opacity=".4"/>
+                  <rect x="190" y="-120" width="30" height="120" fill="#D2481C" class="puls" style="animation-delay:.6s"/>
+                  <rect x="235" y="-140" width="30" height="140" fill="#F3EDE1" opacity=".7"/>
+                </g>
+                <g class="float">
+                  <text x="60" y="80" font-family="Fraunces" font-size="48" font-weight="300" fill="#F3EDE1">₡</text>
+                  <text x="120" y="80" font-family="Fraunces" font-style="italic" font-size="14" fill="#D2481C">balance mensual</text>
+                  <path d="M60 100 L340 100" stroke="#F3EDE1" stroke-width="1" opacity=".2"/>
+                </g>
+                <text x="20" y="380" font-family="Fraunces" font-style="italic" font-size="12" fill="rgba(243,237,225,.4)">n.º 02 · cuentas al día</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="svc reveal" id="s3" data-svc="s3">
+          <div class="svc-head">
+            <div class="svc-idx"><span class="n">03</span><span class="of">de ocho</span></div>
+            <span class="svc-cat">Gestión</span>
+          </div>
+          <div class="svc-body">
+            <div class="svc-content">
+              <h3 class="svc-title" data-scramble>Gestión <em>empresarial</em> integral.</h3>
+              <p class="svc-desc">Apoyo integral en la constitución y administración de su empresa, incluyendo trámites societarios, firma digital y facturación electrónica. Un solo hilo, sin idas y vueltas entre oficinas.</p>
+              <ul class="svc-includes">
+                <li><span class="tick">✓</span>Constitución de sociedades</li>
+                <li><span class="tick">✓</span>Trámites societarios y actas</li>
+                <li><span class="tick">✓</span>Firma digital y credenciales</li>
+                <li><span class="tick">✓</span>Facturación electrónica</li>
+              </ul>
+              <div class="svc-actions">
+                <a href="index.html#contacto" class="btn-primary" data-magnetic><span>Consultar</span><span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href="#s4" class="lnk">Siguiente área →</a>
+              </div>
+            </div>
+            <div class="svc-visual">
+              <span class="badge">Fig. III</span><span class="badge2">— estructura</span>
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <defs><pattern id="p3" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D2481C" opacity=".2"/></pattern></defs>
+                <rect width="400" height="400" fill="url(#p3)"/>
+                <g class="float">
+                  <line x1="200" y1="80" x2="200" y2="140" stroke="#1A1613" stroke-width="1.5"/>
+                  <line x1="120" y1="200" x2="280" y2="200" stroke="#1A1613" stroke-width="1.5"/>
+                  <line x1="120" y1="200" x2="120" y2="260" stroke="#1A1613" stroke-width="1.5"/>
+                  <line x1="200" y1="200" x2="200" y2="260" stroke="#1A1613" stroke-width="1.5"/>
+                  <line x1="280" y1="200" x2="280" y2="260" stroke="#1A1613" stroke-width="1.5"/>
+                  <circle cx="200" cy="70" r="24" fill="#D2481C"/>
+                  <circle cx="120" cy="280" r="18" fill="#F3EDE1" stroke="#1A1613" stroke-width="1.5"/>
+                  <circle cx="200" cy="280" r="18" fill="#F3EDE1" stroke="#1A1613" stroke-width="1.5"/>
+                  <circle cx="280" cy="280" r="18" fill="#F3EDE1" stroke="#1A1613" stroke-width="1.5"/>
+                  <circle cx="200" cy="170" r="18" fill="#F3EDE1" stroke="#1A1613" stroke-width="1.5"/>
+                </g>
+                <text x="20" y="380" font-family="Fraunces" font-style="italic" font-size="12" fill="#6B5D50">n.º 03 · organigrama</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="svc reveal" id="s4" data-svc="s4">
+          <div class="svc-head">
+            <div class="svc-idx"><span class="n">04</span><span class="of">de ocho</span></div>
+            <span class="svc-cat">Público</span>
+          </div>
+          <div class="svc-body">
+            <div class="svc-content">
+              <h3 class="svc-title" data-scramble><em>Licitaciones</em> y contratación pública.</h3>
+              <p class="svc-desc">Le orientamos en su participación en procesos de contratación pública, desde la inscripción en SICOP hasta la revisión de requisitos. Los pequeños detalles son los que descalifican una oferta — se cuidan aquí.</p>
+              <ul class="svc-includes">
+                <li><span class="tick">✓</span>Inscripción y perfil en SICOP</li>
+                <li><span class="tick">✓</span>Revisión de pliegos y requisitos</li>
+                <li><span class="tick">✓</span>Preparación de ofertas</li>
+                <li><span class="tick">✓</span>Seguimiento del proceso</li>
+              </ul>
+              <div class="svc-actions">
+                <a href="index.html#contacto" class="btn-primary" data-magnetic><span>Consultar</span><span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href="#s5" class="lnk">Siguiente área →</a>
+              </div>
+            </div>
+            <div class="svc-visual dark">
+              <span class="badge">Fig. IV</span><span class="badge2">— SICOP</span>
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <defs><pattern id="p4" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D2481C" opacity=".18"/></pattern></defs>
+                <rect width="400" height="400" fill="url(#p4)"/>
+                <g class="spinR" style="transform-origin:200px 200px">
+                  <circle cx="200" cy="200" r="140" fill="none" stroke="#F3EDE1" stroke-width="1" stroke-dasharray="12 8" opacity=".4"/>
+                </g>
+                <g class="spin" style="transform-origin:200px 200px">
+                  <circle cx="200" cy="200" r="100" fill="none" stroke="#D2481C" stroke-width="1.5" stroke-dasharray="200 200"/>
+                </g>
+                <g class="float">
+                  <rect x="150" y="150" width="100" height="100" fill="#1A1613" stroke="#D2481C" stroke-width="1.5"/>
+                  <text x="200" y="205" font-family="Fraunces" font-size="22" font-weight="300" fill="#F3EDE1" text-anchor="middle">SICOP</text>
+                  <text x="200" y="230" font-family="Inter Tight" font-size="10" letter-spacing="2" fill="#D2481C" text-anchor="middle">CR</text>
+                </g>
+                <text x="20" y="380" font-family="Fraunces" font-style="italic" font-size="12" fill="rgba(243,237,225,.4)">n.º 04 · contratación</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="svc reveal" id="s5" data-svc="s5">
+          <div class="svc-head">
+            <div class="svc-idx"><span class="n">05</span><span class="of">de ocho</span></div>
+            <span class="svc-cat">Protección</span>
+          </div>
+          <div class="svc-body">
+            <div class="svc-content">
+              <h3 class="svc-title" data-scramble><em>Protección</em> empresarial.</h3>
+              <p class="svc-desc">Asesoría para el registro y protección de su marca, nombre comercial y demás activos empresariales. Lo que construyó no debería quedar sin blindaje legal.</p>
+              <ul class="svc-includes">
+                <li><span class="tick">✓</span>Registro de marca ante el Registro Nacional</li>
+                <li><span class="tick">✓</span>Nombre comercial y signos distintivos</li>
+                <li><span class="tick">✓</span>Renovación y vigilancia</li>
+                <li><span class="tick">✓</span>Revisión de contratos comerciales</li>
+              </ul>
+              <div class="svc-actions">
+                <a href="index.html#contacto" class="btn-primary" data-magnetic><span>Consultar</span><span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href="#s6" class="lnk">Siguiente área →</a>
+              </div>
+            </div>
+            <div class="svc-visual">
+              <span class="badge">Fig. V</span><span class="badge2">— blindaje</span>
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <defs><pattern id="p5" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D2481C" opacity=".2"/></pattern></defs>
+                <rect width="400" height="400" fill="url(#p5)"/>
+                <g class="float">
+                  <path d="M200 80 L 290 130 L 290 220 Q 290 300 200 340 Q 110 300 110 220 L 110 130 Z" fill="#F3EDE1" stroke="#1A1613" stroke-width="1.5"/>
+                  <path d="M200 100 L 275 143 L 275 218 Q 275 288 200 322 Q 125 288 125 218 L 125 143 Z" fill="none" stroke="#D2481C" stroke-width="1" stroke-dasharray="4 6"/>
+                  <circle cx="200" cy="200" r="36" fill="none" stroke="#D2481C" stroke-width="1.6"/>
+                  <text x="200" y="215" font-family="Fraunces" font-size="44" font-weight="300" font-style="italic" fill="#D2481C" text-anchor="middle">R</text>
+                  <text x="200" y="270" font-family="Inter Tight" font-size="10" letter-spacing="4" fill="#1A1613" text-anchor="middle" font-weight="600">REGISTRADO</text>
+                </g>
+                <text x="20" y="380" font-family="Fraunces" font-style="italic" font-size="12" fill="#6B5D50">n.º 05 · escudo</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="svc reveal" id="s6" data-svc="s6">
+          <div class="svc-head">
+            <div class="svc-idx"><span class="n">06</span><span class="of">de ocho</span></div>
+            <span class="svc-cat">Laboral · CCSS</span>
+          </div>
+          <div class="svc-body">
+            <div class="svc-content">
+              <h3 class="svc-title" data-scramble>Gestión <em>laboral</em> y planillas.</h3>
+              <p class="svc-desc">Acompañamiento en sus obligaciones patronales, planillas y gestión de colaboradores ante la CCSS. Cada colaborador, en regla, y usted sin sobresaltos con la caja.</p>
+              <ul class="svc-includes">
+                <li><span class="tick">✓</span>Alta y baja de trabajadores en CCSS</li>
+                <li><span class="tick">✓</span>Planillas mensuales y aportes patronales</li>
+                <li><span class="tick">✓</span>Contratos laborales</li>
+                <li><span class="tick">✓</span>Liquidaciones y cálculos laborales</li>
+              </ul>
+              <div class="svc-actions">
+                <a href="index.html#contacto" class="btn-primary" data-magnetic><span>Consultar</span><span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href="#s7" class="lnk">Siguiente área →</a>
+              </div>
+            </div>
+            <div class="svc-visual dark">
+              <span class="badge">Fig. VI</span><span class="badge2">— planilla</span>
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <defs><pattern id="p6" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D2481C" opacity=".18"/></pattern></defs>
+                <rect width="400" height="400" fill="url(#p6)"/>
+                <g class="float">
+                  <g transform="translate(90 120)">
+                    <circle cx="0" cy="0" r="22" fill="#D2481C"/>
+                    <path d="M-15 30 c 5 -14 25 -14 30 0 v 15 h -30 z" fill="#D2481C"/>
+                  </g>
+                  <g transform="translate(200 120)">
+                    <circle cx="0" cy="0" r="22" fill="#F3EDE1"/>
+                    <path d="M-15 30 c 5 -14 25 -14 30 0 v 15 h -30 z" fill="#F3EDE1"/>
+                  </g>
+                  <g transform="translate(310 120)">
+                    <circle cx="0" cy="0" r="22" fill="#F3EDE1" opacity=".4"/>
+                    <path d="M-15 30 c 5 -14 25 -14 30 0 v 15 h -30 z" fill="#F3EDE1" opacity=".4"/>
+                  </g>
+                </g>
+                <g transform="translate(60 260)">
+                  <rect width="280" height="60" fill="none" stroke="#F3EDE1" stroke-width="1" opacity=".3"/>
+                  <line x1="0" y1="20" x2="280" y2="20" stroke="#F3EDE1" opacity=".2"/>
+                  <line x1="0" y1="40" x2="280" y2="40" stroke="#F3EDE1" opacity=".2"/>
+                  <line x1="93" y1="0" x2="93" y2="60" stroke="#F3EDE1" opacity=".2"/>
+                  <line x1="187" y1="0" x2="187" y2="60" stroke="#F3EDE1" opacity=".2"/>
+                  <text x="14" y="14" font-family="Inter Tight" font-size="9" fill="#D2481C" font-weight="600">NOMBRE</text>
+                  <text x="107" y="14" font-family="Inter Tight" font-size="9" fill="#D2481C" font-weight="600">SALARIO</text>
+                  <text x="201" y="14" font-family="Inter Tight" font-size="9" fill="#D2481C" font-weight="600">CCSS</text>
+                  <text x="14" y="35" font-family="Fraunces" font-size="12" fill="#F3EDE1">Colaborador A</text>
+                  <text x="14" y="55" font-family="Fraunces" font-size="12" fill="#F3EDE1">Colaborador B</text>
+                </g>
+                <text x="20" y="380" font-family="Fraunces" font-style="italic" font-size="12" fill="rgba(243,237,225,.4)">n.º 06 · en regla</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="svc reveal" id="s7" data-svc="s7">
+          <div class="svc-head">
+            <div class="svc-idx"><span class="n">07</span><span class="of">de ocho</span></div>
+            <span class="svc-cat">Regularización</span>
+          </div>
+          <div class="svc-body">
+            <div class="svc-content">
+              <h3 class="svc-title" data-scramble><em>Regularización</em> y cobro administrativo.</h3>
+              <p class="svc-desc">Le orientamos para regularizar su situación ante Hacienda y la CCSS, y evaluar alternativas frente a procesos de cobro. Volver al día es más simple con alguien que ya recorrió el camino.</p>
+              <ul class="svc-includes">
+                <li><span class="tick">✓</span>Diagnóstico de deudas y omisiones</li>
+                <li><span class="tick">✓</span>Planes de pago y arreglos</li>
+                <li><span class="tick">✓</span>Regularización tributaria</li>
+                <li><span class="tick">✓</span>Defensa administrativa</li>
+              </ul>
+              <div class="svc-actions">
+                <a href="index.html#contacto" class="btn-primary" data-magnetic><span>Consultar</span><span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href="#s8" class="lnk">Siguiente área →</a>
+              </div>
+            </div>
+            <div class="svc-visual">
+              <span class="badge">Fig. VII</span><span class="badge2">— al día</span>
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <defs><pattern id="p7" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D2481C" opacity=".2"/></pattern></defs>
+                <rect width="400" height="400" fill="url(#p7)"/>
+                <path class="draw" d="M60 300 C 100 260, 140 260, 180 220 S 260 100, 340 80" fill="none" stroke="#D2481C" stroke-width="2"/>
+                <g class="float">
+                  <circle cx="60" cy="300" r="10" fill="#1A1613"/>
+                  <text x="60" y="330" font-family="Fraunces" font-style="italic" font-size="14" fill="#1A1613" text-anchor="middle">antes</text>
+                  <circle cx="340" cy="80" r="14" fill="#D2481C"/>
+                  <path d="M333 80l5 5 9-10" fill="none" stroke="#fff" stroke-width="2"/>
+                  <text x="340" y="60" font-family="Fraunces" font-style="italic" font-size="14" fill="#D2481C" text-anchor="middle">al día</text>
+                </g>
+                <text x="20" y="380" font-family="Fraunces" font-style="italic" font-size="12" fill="#6B5D50">n.º 07 · regreso al orden</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="svc reveal" id="s8" data-svc="s8">
+          <div class="svc-head">
+            <div class="svc-idx"><span class="n">08</span><span class="of">de ocho</span></div>
+            <span class="svc-cat">Estrategia</span>
+          </div>
+          <div class="svc-body">
+            <div class="svc-content">
+              <h3 class="svc-title" data-scramble>Asesoría y <em>crecimiento</em> empresarial.</h3>
+              <p class="svc-desc">Diagnóstico y acompañamiento estratégico para ordenar su empresa y orientar sus próximos pasos de crecimiento. Menos improvisar, más decidir con base.</p>
+              <ul class="svc-includes">
+                <li><span class="tick">✓</span>Diagnóstico organizacional</li>
+                <li><span class="tick">✓</span>Plan de crecimiento por etapas</li>
+                <li><span class="tick">✓</span>Indicadores mensuales</li>
+                <li><span class="tick">✓</span>Acompañamiento continuo</li>
+              </ul>
+              <div class="svc-actions">
+                <a href="index.html#contacto" class="btn-primary" data-magnetic><span>Consultar</span><span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href="#s1" class="lnk">↑ Volver al inicio</a>
+              </div>
+            </div>
+            <div class="svc-visual dark">
+              <span class="badge">Fig. VIII</span><span class="badge2">— horizonte</span>
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <defs><pattern id="p8" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D2481C" opacity=".18"/></pattern></defs>
+                <rect width="400" height="400" fill="url(#p8)"/>
+                <g class="spin" style="transform-origin:200px 200px">
+                  <circle cx="200" cy="200" r="140" fill="none" stroke="#F3EDE1" stroke-width="1" opacity=".2"/>
+                  <line x1="200" y1="60" x2="200" y2="80" stroke="#D2481C" stroke-width="2"/>
+                  <line x1="200" y1="320" x2="200" y2="340" stroke="#F3EDE1" stroke-width="1" opacity=".4"/>
+                  <line x1="60" y1="200" x2="80" y2="200" stroke="#F3EDE1" stroke-width="1" opacity=".4"/>
+                  <line x1="320" y1="200" x2="340" y2="200" stroke="#F3EDE1" stroke-width="1" opacity=".4"/>
+                </g>
+                <g class="float">
+                  <circle cx="200" cy="200" r="60" fill="none" stroke="#D2481C" stroke-width="1.5"/>
+                  <circle cx="200" cy="200" r="4" fill="#D2481C"/>
+                  <path d="M200 200 L 260 140" stroke="#D2481C" stroke-width="2"/>
+                  <path d="M255 145 L 260 140 L 255 135" stroke="#D2481C" stroke-width="2" fill="none"/>
+                  <text x="200" y="290" font-family="Fraunces" font-style="italic" font-size="14" fill="#F3EDE1" text-anchor="middle">N</text>
+                </g>
+                <text x="20" y="380" font-family="Fraunces" font-style="italic" font-size="12" fill="rgba(243,237,225,.4)">n.º 08 · brújula</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARACIÓN -->
+<section class="sec comp">
+  <div class="wrap">
+    <div class="comp-head reveal">
+      <span class="eyebrow">Tabla comparativa</span>
+      <h2 class="h2" style="margin-top:24px">Qué <em>incluye</em> cada acompañamiento.</h2>
+      <p>Una vista general para ubicar rápido qué cubre cada área. Los detalles finos siempre los aclaramos en la primera consulta.</p>
+    </div>
+    <div class="comp-table reveal d1">
+      <div class="comp-row head">
+        <div class="comp-cell">Elemento</div>
+        <div class="comp-cell">Consulta puntual</div>
+        <div class="comp-cell">Trámite completo</div>
+        <div class="comp-cell">Acompañamiento continuo</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell"><span class="lbl">Primera conversación</span></div>
+        <div class="comp-cell"><span class="tick">✓</span>Incluida</div>
+        <div class="comp-cell"><span class="tick">✓</span>Incluida</div>
+        <div class="comp-cell"><span class="tick">✓</span>Incluida</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell"><span class="lbl">Análisis del caso</span></div>
+        <div class="comp-cell"><span class="tick">✓</span>Breve</div>
+        <div class="comp-cell"><span class="tick">✓</span>Detallado</div>
+        <div class="comp-cell"><span class="tick">✓</span>Continuo</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell"><span class="lbl">Ejecución del trámite</span></div>
+        <div class="comp-cell"><span class="dash">—</span></div>
+        <div class="comp-cell"><span class="tick">✓</span>Punto a punto</div>
+        <div class="comp-cell"><span class="tick">✓</span>Recurrente</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell"><span class="lbl">Seguimiento posterior</span></div>
+        <div class="comp-cell"><span class="dash">—</span></div>
+        <div class="comp-cell"><span class="tick">✓</span>Hasta el cierre</div>
+        <div class="comp-cell"><span class="tick">✓</span>Permanente</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell"><span class="lbl">Reportes mensuales</span></div>
+        <div class="comp-cell"><span class="dash">—</span></div>
+        <div class="comp-cell"><span class="dash">—</span></div>
+        <div class="comp-cell"><span class="tick">✓</span>Incluidos</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell"><span class="lbl">Confidencialidad</span></div>
+        <div class="comp-cell"><span class="tick">✓</span>Total</div>
+        <div class="comp-cell"><span class="tick">✓</span>Total</div>
+        <div class="comp-cell"><span class="tick">✓</span>Total</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="wrap cta-inner">
+    <h2 class="reveal">¿Cuál área es <em>la suya</em>?</h2>
+    <a href="index.html#contacto" class="cta-btn-dark reveal d1" data-magnetic>
+      Consultar sin compromiso
+      <span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <div class="brand" style="color:var(--bone)"><span class="dot"></span>Consultorías Empresariales</div>
+        <p>Consultoría empresarial y gestión de trámites, con acompañamiento claro y cercano en cada etapa.</p>
+      </div>
+      <div class="f-col"><h4>Navegación</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="#s1">Servicios</a></li><li><a href="index.html#proceso">Proceso</a></li><li><a href="index.html#enfoque">Enfoque</a></li><li><a href="index.html#faq">Preguntas</a></li></ul></div>
+      <div class="f-col"><h4>Áreas</h4><ul><li><a href="#s1">Formalización</a></li><li><a href="#s2">Contable</a></li><li><a href="#s6">Laboral · CCSS</a></li><li><a href="#s4">SICOP</a></li><li><a href="#s8">Crecimiento</a></li></ul></div>
+      <div class="f-col"><h4>Contacto</h4><ul><li><a href="index.html#contacto">WhatsApp</a></li><li><a href="mailto:info.consultoriaempresarialcr@gmail.com">Correo</a></li><li>Atención virtual · CR</li><li>Lun–Vie · 8–16h</li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Consultorías Empresariales. Todos los derechos reservados.</span>
+      <span><a href="#">Privacidad</a> · <a href="#">Términos</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="index.html#contacto" class="wa" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.9-.79-1.5-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.9-2.19-.24-.58-.48-.5-.66-.5-.17 0-.37-.02-.57-.02s-.52.07-.8.37c-.27.3-1.04 1.02-1.04 2.48s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35Z"/><path fill-rule="evenodd" d="M20.5 3.5A11.94 11.94 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.96L0 24l6.24-1.64a11.94 11.94 0 0 0 5.8 1.48c6.6 0 11.96-5.36 11.96-11.95a11.87 11.87 0 0 0-3.5-8.4ZM12.05 21.82c-1.85 0-3.65-.5-5.22-1.43l-.37-.22-3.87 1.01 1.03-3.77-.24-.39a9.9 9.9 0 0 1-1.52-5.27c0-5.48 4.46-9.94 9.95-9.94a9.87 9.87 0 0 1 7.03 2.92 9.89 9.89 0 0 1 2.91 7.04c0 5.48-4.46 9.94-9.95 9.94Z"/></svg>
+</a>
+<script>
+class Component {
+  componentDidMount(){
+    this.cleanup = [];
+    this.initScroll();
+    this.initReveals();
+    this.initFlap();
+    this.initScramble();
+    this.initMagnetic();
+    this.initMobileNav();
+    this.initIndex();
+  }
+  componentWillUnmount(){ this.cleanup.forEach(f=>f()); }
+
+  initScroll(){
+    const hdr = document.getElementById('hdr');
+    const bar = document.getElementById('pbar');
+    const on = () => {
+      const y = window.scrollY;
+      hdr?.classList.toggle('solid', y > 60);
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if(bar) bar.style.width = (h>0 ? (y/h)*100 : 0) + '%';
+    };
+    window.addEventListener('scroll', on, {passive:true}); on();
+    this.cleanup.push(()=>window.removeEventListener('scroll', on));
+  }
+
+  initReveals(){
+    const els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('on')); return; }
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); }});
+    }, {threshold:.12, rootMargin:'0px 0px -60px 0px'});
+    els.forEach(e=>io.observe(e));
+    this.cleanup.push(()=>io.disconnect());
+  }
+
+  initFlap(){
+    const nEl = document.getElementById('flapN');
+    const tEl = document.getElementById('flapT');
+    const n2El = document.getElementById('flapN2');
+    const t2El = document.getElementById('flapT2');
+    if(!nEl || !tEl) return;
+    const items = [
+      ['01','Formalización'],['02','Contable'],['03','Gestión'],['04','SICOP'],
+      ['05','Protección'],['06','Laboral'],['07','Regularización'],['08','Crecimiento']
+    ];
+    let i = 0;
+    const tick = () => {
+      i = (i + 1) % items.length;
+      const [n,t] = items[i];
+      const [n2,t2] = items[(i+1) % items.length];
+      nEl.classList.remove('flap-anim'); tEl.classList.remove('flap-anim');
+      n2El.classList.remove('flap-anim'); t2El.classList.remove('flap-anim');
+      void nEl.offsetWidth;
+      nEl.textContent = n; tEl.textContent = t;
+      n2El.textContent = n2; t2El.textContent = t2;
+      nEl.classList.add('flap-anim'); tEl.classList.add('flap-anim');
+      n2El.classList.add('flap-anim'); t2El.classList.add('flap-anim');
+    };
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+      this._flap = setInterval(tick, 2500);
+      this.cleanup.push(()=>clearInterval(this._flap));
+    }
+  }
+
+  initScramble(){
+    // Wrap each WORD as an inline-block (never breaks mid-word), chars inside as inline spans
+    document.querySelectorAll('[data-scramble]').forEach(el => {
+      if(el.dataset.done) return;
+      const wrapWord = (text, parent) => {
+        // split text into word/space tokens
+        const tokens = text.match(/\S+|\s+/g) || [];
+        tokens.forEach(tok => {
+          if(/^\s+$/.test(tok)){
+            parent.appendChild(document.createTextNode(tok));
+          } else {
+            const w = document.createElement('span');
+            w.className = 'wrd';
+            [...tok].forEach(ch => {
+              const c = document.createElement('span');
+              c.className = 'ch';
+              c.textContent = ch;
+              w.appendChild(c);
+            });
+            parent.appendChild(w);
+          }
+        });
+      };
+      const walk = (src, dest) => {
+        src.childNodes.forEach(n => {
+          if(n.nodeType === 3){
+            wrapWord(n.textContent, dest);
+          } else if(n.nodeType === 1){
+            const clone = n.cloneNode(false);
+            walk(n, clone);
+            dest.appendChild(clone);
+          }
+        });
+      };
+      const frag = document.createDocumentFragment();
+      walk(el, frag);
+      el.innerHTML = '';
+      el.appendChild(frag);
+      el.dataset.done = '1';
+    });
+  }
+
+  initMagnetic(){
+    if(matchMedia('(hover:none)').matches) return;
+    document.querySelectorAll('[data-magnetic]').forEach(el => {
+      const enter = (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width/2;
+        const y = e.clientY - r.top - r.height/2;
+        el.style.transform = `translate(${x*0.15}px, ${y*0.25}px)`;
+      };
+      const leave = () => { el.style.transform = ''; };
+      el.addEventListener('mousemove', enter);
+      el.addEventListener('mouseleave', leave);
+      this.cleanup.push(()=>{ el.removeEventListener('mousemove', enter); el.removeEventListener('mouseleave', leave); });
+    });
+  }
+
+  initIndex(){
+    const links = document.querySelectorAll('#catIdxList a');
+    const svcs = document.querySelectorAll('.svc[id]');
+    if(!links.length || !svcs.length) return;
+
+    // smooth scroll
+    links.forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if(id && id.startsWith('#')){
+        const t = document.querySelector(id);
+        if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    }));
+
+    // scroll-linked active
+    const setActive = (id) => {
+      links.forEach(a => {
+        const href = a.getAttribute('href');
+        a.classList.toggle('act', href === '#' + id);
+      });
+    };
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if(en.isIntersecting) setActive(en.target.id); });
+      }, {rootMargin:'-40% 0px -55% 0px'});
+      svcs.forEach(s => io.observe(s));
+      this.cleanup.push(()=>io.disconnect());
+    }
+  }
+
+
+  initMobileNav(){
+    const burger = document.querySelector('.burger');
+    const overlay = document.getElementById('mnavOverlay');
+    const closeBtn = document.getElementById('mnavClose');
+    if(!burger || !overlay) return;
+    const open = () => {
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden','false');
+      burger.setAttribute('aria-expanded','true');
+      document.documentElement.classList.add('mnav-lock');
+    };
+    const close = () => {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden','true');
+      burger.setAttribute('aria-expanded','false');
+      document.documentElement.classList.remove('mnav-lock');
+    };
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-controls','mnavOverlay');
+    burger.addEventListener('click', () => overlay.classList.contains('open') ? close() : open());
+    closeBtn?.addEventListener('click', close);
+    overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+    this.cleanup.push(close);
+  }
+
+}
+new Component().componentDidMount();
+</script>
+</body>
+</html>
